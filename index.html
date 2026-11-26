@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميزان العدالة الرقمي | الفرقة الثالثة - حقوق حلوان</title>
+    <!-- استيراد خطوط جوجل العربية الأنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            black: '#07070c',
+                            dark: '#0e0e18',
+                            card: '#141424',
+                            border: '#25253d',
+                            gold: '#d4af37',
+                            goldLight: '#f3d060',
+                            goldDark: '#aa8620',
+                            purple: '#7c3aed',
+                            purpleSoft: '#a78bfa'
+                        }
+                    },
+                    boxShadow: {
+                        'gold': '0 0 25px rgba(212, 175, 55, 0.18)',
+                        'gold-strong': '0 0 35px rgba(212, 175, 55, 0.35)',
+                        'purple': '0 0 25px rgba(124, 58, 237, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #07070c;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* خلفية شبكية هندسية خفيفة */
+        .bg-law-pattern {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 60%, rgba(212, 175, 55, 0.10) 0%, transparent 45%),
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* تدرج ذهبي للنصوص */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3d060 0%, #d4af37 50%, #b88c1e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* البطاقات ثلاثية الأبعاد 3D Flip Cards */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07070c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #25253d;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* حركات نبض وتوهج */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-law-pattern min-h-screen flex flex-col selection:bg-royal-gold selection:text-royal-black">
+
+    <!-- إشعار عائم للشارات والنقاط (Toast Notification) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- شريط التنقل العلوي الثابت (Navbar) -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-royal-black/90 backdrop-blur-lg border-b border-royal-border transition-all">
+        <!-- شريط التقدم العلوي -->
+        <div class="w-full h-1 bg-royal-dark">
+            <div id="top-progress-bar" class="h-full bg-gradient-to-l from-royal-goldLight via-royal-gold to-royal-purple transition-all duration-500" style="width: 10%;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-2">
+                <!-- الشعار -->
+                <a href="#hero" onclick="playSound('click')" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-royal-gold to-royal-goldDark flex items-center justify-center text-royal-black shadow-gold group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-scale-balanced text-lg md:text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-sm md:text-lg text-white leading-tight">ميزان العدالة الرقمي</span>
+                        <span class="text-[11px] md:text-xs text-royal-gold font-medium">الفرقة الثالثة • حقوق حلوان</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل السريع (سطح المكتب) -->
+                <nav class="hidden lg:flex items-center gap-1 bg-royal-card/80 p-1.5 rounded-2xl border border-royal-border">
+                    <a href="#subjects" onclick="playSound('click')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-royal-gold hover:bg-royal-dark transition">المواد الدراسية (5)</a>
+                    <a href="#flip-cards" onclick="playSound('click')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-royal-gold hover:bg-royal-dark transition">بطاقات الفهم</a>
+                    <a href="#what-if" onclick="playSound('click')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-royal-gold hover:bg-royal-dark transition">لعبة ماذا لو؟</a>
+                    <a href="#case-sim" onclick="playSound('click')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-royal-gold hover:bg-royal-dark transition">محاكي القضايا</a>
+                    <a href="#quiz" onclick="playSound('click')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-royal-gold hover:bg-royal-dark transition">الاختبار السريع</a>
+                </nav>
+
+                <!-- عداد النقاط والشارات وزر الصوت -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- عداد النقاط -->
+                    <div onclick="openBadgesModal()" class="cursor-pointer flex items-center gap-2 bg-royal-card hover:bg-royal-border/60 border border-royal-gold/40 px-3 py-1.5 rounded-xl transition shadow-gold" title="عرض الشارات والإنجازات">
+                        <i class="fa-solid fa-trophy text-royal-gold text-sm"></i>
+                        <div class="flex flex-col leading-none">
+                            <span class="text-[10px] text-slate-400">نقاطك XP</span>
+                            <span id="xp-display" class="font-heading font-bold text-sm text-royal-goldLight">0</span>
+                        </div>
+                        <span id="badge-count-pill" class="bg-royal-purple/30 text-royal-purpleSoft text-xs font-bold px-1.5 py-0.5 rounded-md border border-royal-purple/40">0/6</span>
+                    </div>
+
+                    <!-- زر التحكم بالصوت -->
+                    <button id="sound-toggle-btn" onclick="toggleSound()" class="w-10 h-10 rounded-xl bg-royal-card border border-royal-border hover:border-royal-gold/60 flex items-center justify-center text-royal-gold transition" title="كتم / تفعيل المؤثرات الصوتية">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <!-- زر قائمة الجوال -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-royal-card border border-royal-border flex items-center justify-center text-slate-200 hover:text-royal-gold">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-royal-dark border-b border-royal-border px-4 pt-2 pb-4 space-y-1.5">
+            <a href="#subjects" onclick="toggleMobileMenu(); playSound('click')" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-royal-card hover:text-royal-gold">1. خريطة المواد الدراسية (5 مقررات)</a>
+            <a href="#flip-cards" onclick="toggleMobileMenu(); playSound('click')" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-royal-card hover:text-royal-gold">2. بطاقات الفهم ثلاثية الأبعاد</a>
+            <a href="#what-if" onclick="toggleMobileMenu(); playSound('click')" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-royal-card hover:text-royal-gold">3. لعبة "ماذا لو؟" القانونية</a>
+            <a href="#case-sim" onclick="toggleMobileMenu(); playSound('click')" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-royal-card hover:text-royal-gold">4. محاكي القضايا الواقعية</a>
+            <a href="#quiz" onclick="toggleMobileMenu(); playSound('click')" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-royal-card hover:text-royal-gold">5. تحدي الاختبار السريع</a>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow pt-24 md:pt-28">
+
+        <!-- 1. قسم الترحيب (Hero Section) -->
+        <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <div class="relative rounded-3xl bg-gradient-to-br from-royal-card via-royal-dark to-royal-black border border-royal-border p-6 sm:p-10 md:p-14 overflow-hidden shadow-2xl">
+                <!-- دوائر إضاءة خلفية -->
+                <div class="absolute -top-24 -left-24 w-72 h-72 bg-royal-purple/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-royal-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-gold/10 border border-royal-gold/30 text-royal-goldLight text-xs sm:text-sm font-bold">
+                            <span class="w-2 h-2 rounded-full bg-royal-gold animate-ping"></span>
+                            منصة تفاعلية شاملة لمقررات كلية الحقوق – جامعة حلوان
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight text-white">
+                            حوّل النصوص القانونية الجافة إلى
+                            <span class="text-gold-gradient block mt-1">قضايا حيّة وتجربة فهم لا تُنسى</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            اكتشف أسرار <strong class="text-white">المالية العامة</strong>، وتعمّق في أركان <strong class="text-white">جرائم المصلحة العامة</strong> و<strong class="text-white">جرائم الاعتداء على الأشخاص</strong>، وأتقن قواعد <strong class="text-white">الجنسية المصرية</strong> و<strong class="text-white">القضاء الإداري (دعوى التعويض)</strong> عبر محاكاة تفاعلية وبطاقات ذكية.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#subjects" onclick="playSound('success')" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-royal-goldLight via-royal-gold to-royal-goldDark text-royal-black font-heading font-extrabold text-base shadow-gold-strong hover:scale-105 transition-transform flex items-center gap-2">
+                                <span>ابدأ رحلة التفوق القانوني</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                            <a href="#what-if" onclick="playSound('click')" class="px-6 py-3.5 rounded-2xl bg-royal-card hover:bg-royal-border/60 text-white border border-royal-border font-heading font-bold text-base transition flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-royal-purpleSoft"></i>
+                                <span>جرّب لعبة "ماذا لو؟"</span>
+                            </a>
+                        </div>
+
+                        <!-- إحصائيات سريعة -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-4 border-t border-royal-border/80 max-w-xl">
+                            <div>
+                                <div class="font-heading font-black text-2xl sm:text-3xl text-royal-gold">5</div>
+                                <div class="text-xs sm:text-sm text-slate-400">مواد أساسية مقررة</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-black text-2xl sm:text-3xl text-royal-purpleSoft">15+</div>
+                                <div class="text-xs sm:text-sm text-slate-400">بطاقة فخ امتحاني</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-black text-2xl sm:text-3xl text-emerald-400">100%</div>
+                                <div class="text-xs sm:text-sm text-slate-400">تطبيق عملي من الكتاب</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة تفاعلية جانبية توضح مستوى الطالب -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-royal-black/80 border border-royal-gold/30 rounded-3xl p-6 shadow-gold animate-float">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-royal-gold">بطاقة الباحث القانوني</span>
+                                <span id="rank-badge" class="px-3 py-1 rounded-full bg-royal-purple/20 text-royal-purpleSoft border border-royal-purple/40 text-xs font-bold">طالب مبتدئ</span>
+                            </div>
+
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-royal-purple to-indigo-900 flex items-center justify-center text-white text-2xl border border-royal-purpleSoft/40">
+                                    <i class="fa-solid fa-gavel"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white text-lg">الفرقة الثالثة - حقوق</h3>
+                                    <p class="text-xs text-slate-400">اجمع النقاط لفتح جميع الأوسمة الـ 6</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 mb-5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-slate-400">التقدم العام في المنصة</span>
+                                    <span id="progress-percent-text" class="text-royal-gold font-bold">10%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-royal-card rounded-full overflow-hidden border border-royal-border">
+                                    <div id="card-progress-bar" class="h-full bg-gradient-to-l from-royal-gold to-royal-purple transition-all duration-500" style="width: 10%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div id="badge-1" class="p-2 rounded-xl bg-royal-card/60 border border-royal-border flex items-center gap-2 opacity-50 transition">
+                                    <i class="fa-solid fa-coins text-royal-gold"></i>
+                                    <span>خبير المالية</span>
+                                </div>
+                                <div id="badge-2" class="p-2 rounded-xl bg-royal-card/60 border border-royal-border flex items-center gap-2 opacity-50 transition">
+                                    <i class="fa-solid fa-handcuffs text-rose-400"></i>
+                                    <span>قاضي الجنايات</span>
+                                </div>
+                                <div id="badge-3" class="p-2 rounded-xl bg-royal-card/60 border border-royal-border flex items-center gap-2 opacity-50 transition">
+                                    <i class="fa-solid fa-passport text-sky-400"></i>
+                                    <span>فقيه الجنسية</span>
+                                </div>
+                                <div id="badge-5" class="p-2 rounded-xl bg-royal-card/60 border border-royal-border flex items-center gap-2 opacity-50 transition">
+                                    <i class="fa-solid fa-building-columns text-emerald-400"></i>
+                                    <span>مستشار الدولة</span>
+                                </div>
+                                <div id="badge-6" class="p-2 rounded-xl bg-royal-card/60 border border-royal-border flex items-center gap-2 opacity-50 transition">
+                                    <i class="fa-solid fa-heart-pulse text-amber-400"></i>
+                                    <span>حامي الأرواح</span>
+                                </div>
+                                <div id="badge-4" class="p-2 rounded-xl bg-royal-card/60 border border-royal-border flex items-center gap-2 opacity-50 transition">
+                                    <i class="fa-solid fa-crown text-royal-purpleSoft"></i>
+                                    <span>امتياز حلوان</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. خريطة المواد الخمس (Interactive Subject Map) -->
+        <section id="subjects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-royal-gold font-bold text-sm tracking-wide">الخريطة المنهجية التفاعلية المحدثة</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1 mb-3">المواد الدراسية المقررة للفرقة الثالثة</h2>
+                <p class="text-slate-400 text-sm sm:text-base">اختر المادة لاستعراض المحاور الأساسية، التعريفات الفقهية، والمواد التشريعية المستخرجة مباشرة من الكتب المقررة.</p>
+            </div>
+
+            <!-- أزرار اختيار المادة (Tabs) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                <button onclick="selectSubject('finance')" id="tab-finance" class="subject-tab active text-right p-5 rounded-2xl bg-royal-card border-2 border-royal-gold shadow-gold transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal-gold/20 text-royal-gold flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-royal-gold">المادة الأولى</span>
+                        <h3 class="font-heading font-bold text-white text-base sm:text-lg leading-snug">أصول علم المالية العامة والتشريع المالي</h3>
+                        <p class="text-xs text-slate-400 mt-1">أ.د. عبيد الحجازي • د. عمر أبو ضيف</p>
+                    </div>
+                </button>
+
+                <button onclick="selectSubject('penal')" id="tab-penal" class="subject-tab text-right p-5 rounded-2xl bg-royal-card border border-royal-border hover:border-royal-purple/60 transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-royal-purple/20 text-royal-purpleSoft flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-scale-unbalanced-flip"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-royal-purpleSoft">المادة الثانية</span>
+                        <h3 class="font-heading font-bold text-white text-base sm:text-lg leading-snug">قانون العقوبات - جرائم المصلحة العامة</h3>
+                        <p class="text-xs text-slate-400 mt-1">أ.د. محمد القاضي • أ.د. أحمد المراغي</p>
+                    </div>
+                </button>
+
+                <button onclick="selectSubject('nationality')" id="tab-nationality" class="subject-tab text-right p-5 rounded-2xl bg-royal-card border border-royal-border hover:border-sky-500/60 transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">المادة الثالثة</span>
+                        <h3 class="font-heading font-bold text-white text-base sm:text-lg leading-snug">الجنسية المصرية ومركز الأجانب</h3>
+                        <p class="text-xs text-slate-400 mt-1">القانون الدولي الخاص • الفرقة الثالثة</p>
+                    </div>
+                </button>
+
+                <!-- المادة الرابعة المضافة: القضاء الإداري - دعوى التعويض -->
+                <button onclick="selectSubject('admin_comp')" id="tab-admin_comp" class="subject-tab text-right p-5 rounded-2xl bg-royal-card border border-royal-border hover:border-emerald-500/60 transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400">المادة الرابعة • مضاف حديثاً</span>
+                        <h3 class="font-heading font-bold text-white text-base sm:text-lg leading-snug">القضاء الإداري – دعوى التعويض</h3>
+                        <p class="text-xs text-slate-400 mt-1">د. حسين مقداد • مجلس الدولة والمسئولية الإدارية</p>
+                    </div>
+                </button>
+
+                <!-- المادة الخامسة المضافة: القانون الجنائي - جرائم الأشخاص -->
+                <button onclick="selectSubject('penal_persons')" id="tab-penal_persons" class="subject-tab text-right p-5 rounded-2xl bg-royal-card border border-royal-border hover:border-amber-500/60 transition-all flex items-start gap-4 md:col-span-2 lg:col-span-2">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-amber-400">المادة الخامسة • مضاف حديثاً</span>
+                        <h3 class="font-heading font-bold text-white text-base sm:text-lg leading-snug">القانون الجنائي – قسم جرائم الاعتداء على الأشخاص</h3>
+                        <p class="text-xs text-slate-400 mt-1">جرائم القتل العمد والخطأ • علاقة السببية • بداية ونهاية الحياة • القتل بالامتناع والشفقة</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- لوحة عرض تفاصيل المادة المختارة -->
+            <div id="subject-content-panel" class="bg-royal-card/90 border border-royal-border rounded-3xl p-6 sm:p-8 shadow-xl animate-pop">
+                <!-- يتم ملؤه ديناميكياً عبر JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. قسم البطاقات القابلة للقلب (3D Flip Cards) -->
+        <section id="flip-cards" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-royal-purpleSoft font-bold text-sm">ذاكرة بصرية ذكية</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">بطاقات الفهم والأفخاخ الامتحانية</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">اضغط على أي بطاقة لقلبها واكتشاف المثال الواقعي والتنبيه الامتحاني (+15 نقطة XP).</p>
+                </div>
+
+                <!-- أزرار فلترة البطاقات -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCards('all', this)" class="card-filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-gold text-royal-black transition">الكل</button>
+                    <button onclick="filterCards('finance', this)" class="card-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-card text-slate-300 border border-royal-border hover:border-royal-gold transition">المالية العامة</button>
+                    <button onclick="filterCards('penal', this)" class="card-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-card text-slate-300 border border-royal-border hover:border-royal-purple transition">المصلحة العامة</button>
+                    <button onclick="filterCards('nationality', this)" class="card-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-card text-slate-300 border border-royal-border hover:border-sky-400 transition">الجنسية المصرية</button>
+                    <button onclick="filterCards('admin_comp', this)" class="card-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-card text-slate-300 border border-royal-border hover:border-emerald-400 transition">دعوى التعويض</button>
+                    <button onclick="filterCards('penal_persons', this)" class="card-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-card text-slate-300 border border-royal-border hover:border-amber-400 transition">جرائم الأشخاص</button>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات -->
+            <div id="flip-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- 4. لعبة "ماذا لو؟" القانونية (Interactive "What If?" Simulator) -->
+        <section id="what-if" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="rounded-3xl bg-gradient-to-b from-royal-card to-royal-dark border border-royal-purple/40 p-6 sm:p-10 shadow-purple">
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-royal-purple/20 text-royal-purpleSoft text-xs font-bold mb-2">
+                        <i class="fa-solid fa-flask"></i> مختبر التكييف القانوني والمالي
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white">لعبة "ماذا لو؟" التفاعلية</h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-2">غيّر معطياً واحداً في الوقائع وشاهد فوراً كيف يتغير الحكم القانوني أو الأثر الاقتصادي بناءً على نصوص الكتب الخمسة!</p>
+                </div>
+
+                <!-- اختيار السيناريو في لعبة ماذا لو -->
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="selectWhatIfCase(0)" id="wi-tab-0" class="wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-gold text-royal-black shadow-gold transition">
+                        1. الاختصاص في جريمة الرشوة
+                    </button>
+                    <button onclick="selectWhatIfCase(1)" id="wi-tab-1" class="wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-black text-slate-300 border border-royal-border hover:border-royal-gold transition">
+                        2. جنسية المولود لأم مصرية وأب أجنبي
+                    </button>
+                    <button onclick="selectWhatIfCase(2)" id="wi-tab-2" class="wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-black text-slate-300 border border-royal-border hover:border-royal-gold transition">
+                        3. تطور دور الدولة والمالية العامة
+                    </button>
+                    <button onclick="selectWhatIfCase(3)" id="wi-tab-3" class="wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-black text-slate-300 border border-royal-border hover:border-emerald-400 transition">
+                        4. المسئولية الإدارية (خطئية أم بدون خطأ؟)
+                    </button>
+                    <button onclick="selectWhatIfCase(4)" id="wi-tab-4" class="wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-black text-slate-300 border border-royal-border hover:border-amber-400 transition">
+                        5. علاقة السببية والقتل بالامتناع
+                    </button>
+                </div>
+
+                <!-- مساحة التفاعل للعبة ماذا لو -->
+                <div id="what-if-workspace" class="grid lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- يتم تعبئتها ديناميكياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. محاكي القضايا والسيناريوهات (Interactive Case Simulator) -->
+        <section id="case-sim" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-royal-gold font-bold text-sm">تطبيق عملي على القضايا</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1 mb-2">محاكي القضايا والسيناريوهات الواقعية</h2>
+                <p class="text-slate-400 text-sm sm:text-base">اقرأ الواقعة بدقة كما ترد في امتحانات القضايا بكلية الحقوق، ثم اختر التكييف القانوني السليم.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-royal-card border border-royal-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex items-center justify-between pb-4 mb-6 border-b border-royal-border">
+                    <div class="flex items-center gap-3">
+                        <span id="case-number-badge" class="px-3.5 py-1 rounded-xl bg-royal-gold/20 text-royal-gold font-heading font-bold text-sm">قضية 1 من 5</span>
+                        <span id="case-subject-tag" class="text-xs text-slate-400 font-semibold">قانون العقوبات - القسم الخاص</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="prevCase()" class="w-9 h-9 rounded-xl bg-royal-dark border border-royal-border hover:border-royal-gold text-slate-300 flex items-center justify-center transition" title="القضية السابقة">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <button onclick="nextCase()" class="w-9 h-9 rounded-xl bg-royal-dark border border-royal-border hover:border-royal-gold text-slate-300 flex items-center justify-center transition" title="القضية التالية">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- نص القضية -->
+                <div class="bg-royal-black/70 border border-royal-border rounded-2xl p-5 mb-6">
+                    <h3 id="case-title" class="font-heading font-bold text-lg sm:text-xl text-royal-goldLight mb-2"></h3>
+                    <p id="case-facts" class="text-slate-200 leading-relaxed text-base"></p>
+                </div>
+
+                <!-- خيارات التكييف -->
+                <div id="case-options" class="space-y-3 mb-6"></div>
+
+                <!-- نتيجة التحليل القانوني -->
+                <div id="case-feedback" class="hidden rounded-2xl p-5 border animate-pop"></div>
+            </div>
+        </section>
+
+        <!-- 6. تحدي الاختبار السريع (Timed Quiz Challenge) -->
+        <section id="quiz" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 mb-10">
+            <div class="max-w-4xl mx-auto rounded-3xl bg-gradient-to-br from-royal-card via-royal-dark to-royal-black border border-royal-gold/40 p-6 sm:p-10 shadow-gold">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-royal-gold font-bold text-xs uppercase tracking-wider">اختبر جاهزيتك للامتحان</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">تحدي الاختبار السريع الموقوت</h2>
+                    </div>
+
+                    <!-- العداد التنازلي -->
+                    <div id="quiz-timer-box" class="hidden items-center gap-2.5 px-4 py-2 rounded-2xl bg-royal-black border border-royal-gold/50">
+                        <i class="fa-solid fa-stopwatch text-royal-gold animate-pulse"></i>
+                        <span id="quiz-timer" class="font-heading font-black text-xl text-white">25</span>
+                        <span class="text-xs text-slate-400">ثانية</span>
+                    </div>
+                </div>
+
+                <!-- شاشة البداية للاختبار -->
+                <div id="quiz-start-screen" class="text-center py-8 space-y-5">
+                    <div class="w-20 h-20 rounded-3xl bg-royal-gold/15 border border-royal-gold/40 text-royal-gold text-4xl flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl sm:text-2xl text-white">15 سؤالاً شاملاً من قلب الكتب الخمسة</h3>
+                    <p class="text-slate-400 max-w-lg mx-auto text-sm sm:text-base">
+                        لديك 25 ثانية لكل سؤال. ستحصل على شرح فوري للسند القانوني أو الاقتصادي بعد كل إجابة، وتُضاف نقاطك مباشرة إلى رصيدك!
+                    </p>
+                    <button onclick="startQuiz()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-l from-royal-goldLight to-royal-gold text-royal-black font-heading font-extrabold text-base shadow-gold hover:scale-105 transition-transform">
+                        ابدأ التحدي الآن
+                    </button>
+                </div>
+
+                <!-- شاشة الأسئلة -->
+                <div id="quiz-play-screen" class="hidden space-y-6">
+                    <!-- شريط تقدم الاختبار -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span id="quiz-q-counter" class="text-royal-gold">السؤال 1 من 15</span>
+                            <span id="quiz-subject-badge" class="text-royal-purpleSoft">المالية العامة</span>
+                        </div>
+                        <div class="w-full h-2 bg-royal-black rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-royal-gold transition-all duration-300" style="width: 6.6%;"></div>
+                        </div>
+                    </div>
+
+                    <h3 id="quiz-question-text" class="font-heading font-bold text-lg sm:text-2xl text-white leading-relaxed"></h3>
+
+                    <div id="quiz-options-list" class="grid grid-cols-1 gap-3"></div>
+
+                    <!-- شرح الإجابة الفوري -->
+                    <div id="quiz-explanation" class="hidden rounded-2xl p-4 bg-royal-black/80 border border-royal-border text-sm leading-relaxed animate-pop"></div>
+
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-royal-purple hover:bg-royal-purple/80 text-white font-heading font-bold text-sm transition">
+                            السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شاشة النتيجة النهائية -->
+                <div id="quiz-result-screen" class="hidden text-center py-8 space-y-5 animate-pop">
+                    <div id="quiz-result-icon" class="w-20 h-20 rounded-full bg-royal-gold/20 text-royal-gold text-4xl flex items-center justify-center mx-auto border border-royal-gold">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 id="quiz-result-title" class="font-heading font-black text-2xl sm:text-3xl text-white"></h3>
+                    <p id="quiz-result-summary" class="text-slate-300 text-base max-w-md mx-auto"></p>
+                    <div class="inline-flex items-center gap-6 bg-royal-black px-6 py-4 rounded-2xl border border-royal-border">
+                        <div>
+                            <div class="text-xs text-slate-400">الإجابات الصحيحة</div>
+                            <div id="quiz-final-score" class="font-heading font-black text-2xl text-emerald-400">0 / 15</div>
+                        </div>
+                        <div class="w-px h-8 bg-royal-border"></div>
+                        <div>
+                            <div class="text-xs text-slate-400">النقاط المكتسبة</div>
+                            <div id="quiz-earned-xp" class="font-heading font-black text-2xl text-royal-gold">+0 XP</div>
+                        </div>
+                    </div>
+                    <div>
+                        <button onclick="startQuiz()" class="px-7 py-3 rounded-xl bg-royal-card hover:bg-royal-border text-white border border-royal-gold/50 font-heading font-bold text-sm transition">
+                            إعادة الاختبار لتحسين النتيجة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة الشارات المنبثقة (Badges Modal) -->
+    <div id="badges-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-royal-card border border-royal-gold/50 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-royal-border">
+                <h3 class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-medal text-royal-gold"></i> سجل الشارات والإنجازات (6 أوسمة)
+                </h3>
+                <button onclick="closeBadgesModal()" class="w-8 h-8 rounded-lg bg-royal-dark text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-badges-list" class="space-y-3 mb-5"></div>
+            <button onclick="closeBadgesModal()" class="w-full py-2.5 rounded-xl bg-royal-gold text-royal-black font-heading font-bold text-sm">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- نافذة التواصل مع المطورة (Contact Developer Modal) -->
+    <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-royal-card border border-royal-purple/60 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-royal-border">
+                <h3 class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-code text-royal-purpleSoft"></i> التواصل مع المطورة
+                </h3>
+                <button onclick="closeModal('contact-modal')" class="w-8 h-8 rounded-lg bg-royal-dark text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="text-center space-y-3 mb-5">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-royal-gold to-royal-purple flex items-center justify-center text-white text-2xl mx-auto shadow-gold">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <div>
+                    <h4 class="font-heading font-extrabold text-lg text-royal-goldLight">Hanin Zaidan | Ͱ𝛦𝚴𝜔𝚨𝛹</h4>
+                    <p class="text-xs text-slate-400">تطوير المواقع التفاعلية والأنظمة الذكية • @H3NW4Y</p>
+                </div>
+            </div>
+            <form onsubmit="submitContactForm(event)" class="space-y-3">
+                <input type="text" id="contact-name" required placeholder="اسمك أو فرقتك الدراسية" class="w-full px-4 py-2.5 rounded-xl bg-royal-black border border-royal-border focus:border-royal-gold outline-none text-sm text-white">
+                <textarea id="contact-msg" required rows="3" placeholder="اكتب رسالتك، استفسارك، أو اقتراحك لإضافة مادة جديدة..." class="w-full px-4 py-2.5 rounded-xl bg-royal-black border border-royal-border focus:border-royal-gold outline-none text-sm text-white resize-none"></textarea>
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-l from-royal-goldLight to-royal-gold text-royal-black font-heading font-bold text-sm hover:opacity-95 transition">
+                        <i class="fa-solid fa-paper-plane ml-1"></i> إرسال الرسالة
+                    </button>
+                    <a href="https://t.me/H3NW4Y" target="_blank" onclick="playSound('click')" class="px-4 py-2.5 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 hover:bg-sky-500/30 font-heading font-bold text-sm flex items-center gap-1.5 transition" title="تليجرام مباشر">
+                        <i class="fa-brands fa-telegram text-base"></i>
+                        <span>تليجرام</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تقييم المبرمجة (Rate Developer Modal) -->
+    <div id="rate-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-royal-card border border-royal-gold/60 rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-royal-border">
+                <h3 class="font-heading font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-star text-royal-gold"></i> تقييم المبرمجة والمنصة
+                </h3>
+                <button onclick="closeModal('rate-modal')" class="w-8 h-8 rounded-lg bg-royal-dark text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="text-center space-y-4">
+                <p class="text-sm text-slate-300">رأيكِ/رأيك يهمنا لتطوير <strong class="text-royal-goldLight">ميزان العدالة الرقمي</strong> باستمرار!</p>
+                
+                <!-- نجوم التقييم التفاعلية -->
+                <div id="star-rating-container" class="flex items-center justify-center gap-2 text-3xl py-2" dir="ltr">
+                    <button type="button" onclick="setRating(1)" class="star-btn text-slate-600 hover:text-royal-gold transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" onclick="setRating(2)" class="star-btn text-slate-600 hover:text-royal-gold transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" onclick="setRating(3)" class="star-btn text-slate-600 hover:text-royal-gold transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" onclick="setRating(4)" class="star-btn text-slate-600 hover:text-royal-gold transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                    <button type="button" onclick="setRating(5)" class="star-btn text-slate-600 hover:text-royal-gold transition transform hover:scale-110"><i class="fa-solid fa-star"></i></button>
+                </div>
+                <div id="rating-label" class="text-xs font-bold text-royal-purpleSoft h-4">اختر عدد النجوم للتقييم</div>
+
+                <textarea id="rate-comment" rows="2" placeholder="اكتب كلمة تشجيعية أو ملاحظة للمبرمجة حنين..." class="w-full px-4 py-2.5 rounded-xl bg-royal-black border border-royal-border focus:border-royal-gold outline-none text-sm text-white resize-none"></textarea>
+
+                <button onclick="submitRating()" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-royal-goldLight to-royal-gold text-royal-black font-heading font-extrabold text-sm shadow-gold hover:opacity-95 transition">
+                    إرسال التقييم (+25 XP)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر (Footer) -->
+    <footer class="bg-royal-black border-t border-royal-border py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
+            <div class="flex items-center justify-center md:justify-start gap-2.5">
+                <i class="fa-solid fa-scale-balanced text-royal-gold text-lg"></i>
+                <span class="text-xs sm:text-sm text-slate-400">منصة ميزان العدالة الرقمي • الفرقة الثالثة – كلية الحقوق جامعة حلوان</span>
+            </div>
+
+            <!-- زرارين صغيرين: التواصل مع المطورة و تقييم المبرمجة + التوقيع -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button onclick="openModal('contact-modal')" class="px-3 py-1.5 rounded-full bg-royal-card hover:bg-royal-purple/20 border border-royal-purple/40 text-royal-purpleSoft text-xs font-heading font-bold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-headset text-[11px]"></i>
+                    <span>التواصل مع المطورة</span>
+                </button>
+
+                <button onclick="openModal('rate-modal')" class="px-3 py-1.5 rounded-full bg-royal-card hover:bg-royal-gold/20 border border-royal-gold/40 text-royal-goldLight text-xs font-heading font-bold transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-star text-[11px] text-royal-gold"></i>
+                    <span>تقييم المبرمجة</span>
+                </button>
+
+                <div class="text-xs sm:text-sm font-heading font-bold tracking-wider text-royal-goldLight bg-royal-card px-4 py-1.5 rounded-full border border-royal-gold/30 shadow-gold">
+                    Design By Hanin | Ͱ𝛦𝚴𝜔𝚨𝛹
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- السكربت التفاعلي الشامل -->
+    <script>
+        /* =========================================================================
+           1. نظام المؤثرات الصوتية المدمج (Web Audio API)
+           ========================================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(280, now + 0.07);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'flip') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(640, now + 0.14);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'error') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                playSound('click');
+                showToast('تم تفعيل المؤثرات الصوتية', 'info');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+                showToast('تم كتم الصوت', 'info');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /* =========================================================================
+           2. نظام النقاط (XP) والشارات والتقدم
+           ========================================================================= */
+        const state = {
+            xp: 0,
+            completedActions: new Set(),
+            badges: [
+                { id: 'badge-1', title: 'خبير المالية العامة', desc: 'استكشاف قسم المالية العامة أو حل قضاياها', unlocked: false, icon: 'fa-coins', color: 'text-royal-gold' },
+                { id: 'badge-2', title: 'قاضي الجنايات (المصلحة العامة)', desc: 'إتقان أركان الرشوة واختلاس المال العام', unlocked: false, icon: 'fa-handcuffs', color: 'text-rose-400' },
+                { id: 'badge-3', title: 'فقيه الجنسية', desc: 'فهم قواعد الجنسية الأصلية وحق الدم', unlocked: false, icon: 'fa-passport', color: 'text-sky-400' },
+                { id: 'badge-5', title: 'مستشار مجلس الدولة', desc: 'إتقان أحكام قضاء التعويض والمسئولية الإدارية', unlocked: false, icon: 'fa-building-columns', color: 'text-emerald-400' },
+                { id: 'badge-6', title: 'حامي الحق في الحياة', desc: 'فهم جرائم الاعتداء على الأشخاص وعلاقة السببية', unlocked: false, icon: 'fa-heart-pulse', color: 'text-amber-400' },
+                { id: 'badge-4', title: 'امتياز حقوق حلوان', desc: 'الوصول إلى 200 نقطة XP في المنصة', unlocked: false, icon: 'fa-crown', color: 'text-royal-purpleSoft' }
+            ]
+        };
+
+        function addXP(points, actionKey, badgeIdToUnlock = null) {
+            if (actionKey && state.completedActions.has(actionKey)) return;
+            if (actionKey) state.completedActions.add(actionKey);
+
+            state.xp += points;
+            document.getElementById('xp-display').textContent = state.xp;
+
+            // تحديث شريط التقدم والرتبة
+            const progress = Math.min(100, 10 + Math.round((state.xp / 350) * 90));
+            document.getElementById('top-progress-bar').style.width = progress + '%';
+            document.getElementById('card-progress-bar').style.width = progress + '%';
+            document.getElementById('progress-percent-text').textContent = progress + '%';
+
+            const rankEl = document.getElementById('rank-badge');
+            if (state.xp >= 240) rankEl.textContent = 'مستشار قانوني متميز';
+            else if (state.xp >= 120) rankEl.textContent = 'باحث قانوني متقدم';
+            else if (state.xp >= 40) rankEl.textContent = 'طالب مجتهد';
+
+            if (badgeIdToUnlock) unlockBadge(badgeIdToUnlock);
+            if (state.xp >= 200) unlockBadge('badge-4');
+        }
+
+        function unlockBadge(badgeId) {
+            const badge = state.badges.find(b => b.id === badgeId);
+            if (!badge || badge.unlocked) return;
+            badge.unlocked = true;
+
+            const badgeEl = document.getElementById(badgeId);
+            if (badgeEl) {
+                badgeEl.classList.remove('opacity-50');
+                badgeEl.classList.add('border-royal-gold', 'bg-royal-gold/10', 'text-white');
+            }
+
+            const unlockedCount = state.badges.filter(b => b.unlocked).length;
+            document.getElementById('badge-count-pill').textContent = `${unlockedCount}/6`;
+
+            playSound('success');
+            showToast(`وسام جديد: ${badge.title}!`, 'badge');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'badge' ? 'border-royal-gold text-royal-goldLight' : 'border-royal-purple/60 text-white';
+            const iconClass = type === 'badge' ? 'fa-trophy text-royal-gold' : 'fa-circle-info text-royal-purpleSoft';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-royal-card/95 backdrop-blur-md border ${borderClass} shadow-xl text-sm font-bold animate-pop`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openBadgesModal() {
+            playSound('click');
+            const list = document.getElementById('modal-badges-list');
+            list.innerHTML = state.badges.map(b => `
+                <div class="p-3.5 rounded-2xl border ${b.unlocked ? 'bg-royal-gold/10 border-royal-gold' : 'bg-royal-dark border-royal-border opacity-60'} flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-royal-black flex items-center justify-center ${b.color} text-lg">
+                            <i class="fa-solid ${b.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="font-heading font-bold text-sm text-white">${b.title}</div>
+                            <div class="text-xs text-slate-400">${b.desc}</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold ${b.unlocked ? 'text-emerald-400' : 'text-slate-500'}">
+                        ${b.unlocked ? 'مفتوح ✓' : 'مغلق'}
+                    </span>
+                </div>
+            `).join('');
+            document.getElementById('badges-modal').classList.remove('hidden');
+        }
+
+        function closeBadgesModal() {
+            playSound('click');
+            document.getElementById('badges-modal').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           نوافذ التواصل وتقييم المبرمجة
+           ========================================================================= */
+        function openModal(id) {
+            playSound('click');
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            playSound('click');
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            playSound('success');
+            const name = document.getElementById('contact-name').value;
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-msg').value = '';
+            closeModal('contact-modal');
+            addXP(15, 'contact_dev');
+            showToast(`تم استلام رسالتك يا ${name} بنجاح! شكراً لتواصلك مع المطورة حنين (+15 XP)`, 'badge');
+        }
+
+        let selectedStars = 0;
+        const starLabels = [
+            '',
+            'نجمة واحدة – يحتاج لتحسين',
+            'نجمتان – مقبول',
+            '3 نجوم – جيد جداً',
+            '4 نجوم – تصميم وبرمجة رائعة',
+            '5 نجوم – إبداع واحترافية عالية!'
+        ];
+
+        function setRating(stars) {
+            selectedStars = stars;
+            playSound('flip');
+            const btns = document.querySelectorAll('#star-rating-container .star-btn');
+            btns.forEach((btn, idx) => {
+                if (idx < stars) {
+                    btn.classList.remove('text-slate-600');
+                    btn.classList.add('text-royal-gold');
+                } else {
+                    btn.classList.remove('text-royal-gold');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+            document.getElementById('rating-label').textContent = starLabels[stars];
+        }
+
+        function submitRating() {
+            if (selectedStars === 0) {
+                playSound('error');
+                showToast('من فضلك اختر عدد النجوم أولاً!', 'info');
+                return;
+            }
+            playSound('success');
+            document.getElementById('rate-comment').value = '';
+            closeModal('rate-modal');
+            addXP(25, 'rate_dev');
+            showToast(`شكراً لتقييمك (${selectedStars}/5 نجوم) للمبرمجة حنين! (+25 XP)`, 'badge');
+        }
+
+        /* =========================================================================
+           3. بيانات ومحتوى خريطة المواد الخمس (بما فيها الملفان الجديدان)
+           ========================================================================= */
+        const subjectsData = {
+            finance: {
+                title: 'أصول علم المالية العامة والتشريع المالي',
+                authors: 'إعداد: أ.د. عبيد علي أحمد الحجازي، د. عمر فتحي أبو ضيف',
+                badgeId: 'badge-1',
+                accent: 'text-royal-gold',
+                borderAccent: 'border-royal-gold/40',
+                modules: [
+                    {
+                        heading: '1. ماهية علم المالية العامة وتطور دور الدولة',
+                        points: [
+                            'تعريف جاستون جيز: العلم الذي يدرس كيف تحصل الحكومة على إيراداتها وكيف تنفقها (النظرة التقليدية).',
+                            'تعريف آدمز: العلم الذي يبحث في الإيرادات والنفقات العامة للسلطات العامة وعلاقتها بعضها ببعض.',
+                            'الأدوات الثلاث للمالية العامة: النفقات العامة، الإيرادات العامة، والموازنة العامة، وتوجيهها يشكل السياسة المالية.',
+                            'تطور دور الدولة: من الدولة الحارسة (مالية محايدة) ← الدولة المتدخلة (توجيه الاقتصاد) ← الدولة المنتجة (مباشرة النشاط الإنتاجي).'
+                        ]
+                    },
+                    {
+                        heading: '2. النفقات العامة وظاهرة تزايدها',
+                        points: [
+                            'عناصر النفقة العامة الثلاثة: (1) مبلغ من النقود، (2) يصدر عن شخص عام أو مال عام مقتطع، (3) يهدف لتحقيق نفع عام.',
+                            'الآثار المباشرة: زيادة المقدرة على الإنتاج، تنقل عناصر الإنتاج، وإعادة توزيع الدخل القومي (التوزيع الأولي والنهائي).',
+                            'الآثار غير المباشرة: أثر المضاعف (زيادة الدخل بأضعاف النفقة الاستثمارية) وأثر المعجل، والأثر الاقتصادي للدعم.',
+                            'قانون فاجنر: قانون تاريخي طويل الأجل واحتمالي يثبت تزايد النفقات العامة بمعدل أسرع من نمو الدخل القومي، ويُميز بين الزيادة الظاهرية والزيادة الحقيقية.'
+                        ]
+                    },
+                    {
+                        heading: '3. الإيرادات العامة (الدومين – الرسوم – الضرائب)',
+                        points: [
+                            'الدومين: ينقسم إلى دومين عام (يخضع للقانون العام ولا يدر إيراداً كأصل) ودومين خاص (عقاري، تجاري وصناعي يدر الثمن العام، ومالي).',
+                            'الرسم: مبلغ نقدي يُدفع جبراً مقابل خدمة خاصة يترتب عليها نفع خاص مقترن بنفع عام (يختلف عن الإتاوة والثمن العام).',
+                            'الضريبة وقواعد آدم سميث الأربع: (1) العدالة، (2) اليقين، (3) الملاءمة في الدفع، (4) الاقتصاد في نفقات الجباية.'
+                        ]
+                    }
+                ]
+            },
+            penal: {
+                title: 'قانون العقوبات – القسم الخاص (الجرائم المضرة بالمصلحة العامة)',
+                authors: 'إعداد: أ.د. محمد محمد مصباح القاضي، أ.د. أحمد عبد اللاه المراغي',
+                badgeId: 'badge-2',
+                accent: 'text-royal-purpleSoft',
+                borderAccent: 'border-royal-purple/40',
+                modules: [
+                    {
+                        heading: '1. جريمة الرشوة وأركانها (المواد 103 – 104 مكرراً)',
+                        points: [
+                            'نظام وحدة الرشوة في القانون المصري: يُعد المرتشي فاعلاً أصلياً والراشي والوسيط شركاء في جريمة واحدة.',
+                            'الصفة والاختصاص (مادة 111): يشمل الموظف العام ومن في حكمه، ويكفي الاختصاص الجزئي أو الزعم بالاختصاص أو الاعتقاد خطأً به.',
+                            'الركن المادي: يتحقق بأي صورة من الثلاث (الأخذ، القبول، الطلب) ولو لم يُنفذ العمل المطلوب (مادة 104 مكرراً).',
+                            'الركن المعنوي: قصد جنائي عام (علم وإرادة) معاصر للأخذ أو القبول أو الطلب.'
+                        ]
+                    },
+                    {
+                        heading: '2. العقوبات والإعفاء والجرائم الملحقة بالرشوة',
+                        points: [
+                            'العقوبة الأصلية للرشوة البسيطة: السجن المؤبد والغرامة النسبية ومصادرة العطية (مادة 110).',
+                            'الإعفاء من العقاب (مادة 107 مكرراً): يُعفى الراشي أو الوسيط (دون المرتشي) إذا أخبر السلطات بالجريمة أو اعترف بها.',
+                            'الجرائم الملحقة: الاستجابة لرجاء أو توصية أو وساطة (م 105 مكرراً)، استغلال النفوذ الحقيقي أو المزعوم (م 106 مكرراً)، وعرض الرشوة دون قبولها (م 109 مكرراً).'
+                        ]
+                    },
+                    {
+                        heading: '3. اختلاس المال العام والعدوان عليه (المادة 112 وما بعدها)',
+                        points: [
+                            'اختلاس المال العام (مادة 112): قيام موظف عام باختلاس أموال أو أوراق أو أمتعة وُجدت في حيازته بسبب وظيفته (حيازة ناقصة تتحول إلى تامة بنية التملك).',
+                            'الفرق عن خيانة الأمانة: صفة الجاني كموظف عام وكون المال مسلماً إليه بسبب الوظيفة.',
+                            'الأحكام الإجرائية الخاصة: عدم بدء تقادم الدعوى الجنائية إلا من تاريخ انتهاء الخدمة أو زوال الصفة (م 15/3 إجراءات)، ومنع المتهم من التصرف في أمواله وإدارتها.'
+                        ]
+                    }
+                ]
+            },
+            nationality: {
+                title: 'الجنسية المصرية ومركز الأجانب',
+                authors: 'مقرر القانون الدولي الخاص • الفرقة الثالثة – جامعة حلوان',
+                badgeId: 'badge-3',
+                accent: 'text-sky-400',
+                borderAccent: 'border-sky-400/40',
+                modules: [
+                    {
+                        heading: '1. نشأة الجنسية المصرية وتطورها التشريعي',
+                        points: [
+                            'النشأة القانونية للجنسية المصرية: ارتبطت بانفصال مصر نهائياً عن الدولة العثمانية وإعلان الحماية البريطانية في 5 نوفمبر 1914.',
+                            'التطور التشريعي: قانون الجنسية العثمانية 1869 ← مرسوم 1926 ← مرسوم بقانون 19 لسنة 1929 ← القانون 26 لسنة 1975 وتعديلاته بالقانون 154 لسنة 2004 والقانون 28 لسنة 2023.',
+                            'الفرق بين الجنسية الأصلية والطارئة: الأصلية تثبت منذ لحظة الميلاد بقوة القانون، أما الطارئة فتُكتسب في تاريخ لاحق للميلاد دون أثر رجعي.'
+                        ]
+                    },
+                    {
+                        heading: '2. ثبوت الجنسية المصرية الأصلية بحق الدم من الأب',
+                        points: [
+                            'نص المادة الثانية من القانون 26 لسنة 1975 المعدلة بالقانون 154 لسنة 2004 والمادة 6 من الدستور.',
+                            'شروط حق الدم من ناحية الأب: (1) أن يكون الأب متمتعاً بالجنسية المصرية وقت ميلاد الابن، (2) ثبوت نسب الابن لأبيه شرعاً (بالفراش أو الإقرار أو البينة).',
+                            'لا يُشترط لثبوت الجنسية الأصلية بحق الدم أن يولد الابن داخل الإقليم المصري؛ فتثبت له أينما وُلد.'
+                        ]
+                    },
+                    {
+                        heading: '3. ثبوت الجنسية المصرية الأصلية بحق الدم من الأم',
+                        points: [
+                            'قبل تعديل 2004: كان حق الدم من جهة الأم استثنائياً ومقيداً بحالات انعدام جنسية الأب أو عدم ثبوت النسب.',
+                            'بعد القانون 154 لسنة 2004 والمادة 6 من الدستور: أصبح لكل من وُلد لأم مصرية وأب غير مصري الحق في الجنسية المصرية الأصلية على قدم المساواة مع حق الدم من جهة الأب.',
+                            'إذا كان الأبوان مصريين: تُعمل الجنسية عن طريق حق الدم من الأب أولاً باعتباره الأصل العام.'
+                        ]
+                    }
+                ]
+            },
+            admin_comp: {
+                title: 'القضاء الإداري – القسم الثاني: قضاء التعويض (المسئولية الإدارية)',
+                authors: 'إعداد: د. حسين مقداد • كلية الحقوق 2026 – 2027',
+                badgeId: 'badge-5',
+                accent: 'text-emerald-400',
+                borderAccent: 'border-emerald-400/40',
+                modules: [
+                    {
+                        heading: '1. ماهية قضاء التعويض وعلاقته بقضاء الإلغاء',
+                        points: [
+                            'القضاء الجابر: يجبر الأضرار التي تخلفها أعمال الإدارة غير المشروعة استناداً لقاعدة "توازن المسئولية مع السلطة"، وهو الجناح الثاني لعدالة القانون الإداري.',
+                            'الفرق عن الإلغاء: دعوى التعويض ذاتية/شخصية (حجية نسبية وتقادم 15 سنة للقرارات و3 سنوات للأعمال المادية)، بينما الإلغاء دعوى موضوعية (حجية مطلقة وميعاد 60 يوماً).',
+                            'الجمع بين الطلبين: أجاز المشرع المصري (م 10 قانون مجلس الدولة) الجمع بينهما في عريضة واحدة بحيث يكون الإلغاء أصلياً والتعويض تبعياً، كما يصح رفع التعويض استقلالاً.'
+                        ]
+                    },
+                    {
+                        heading: '2. الأساس القانوني: المسئولية الخطئية وغير الخطئية',
+                        points: [
+                            'المسئولية الخطئية (الأصل): تقوم على ثلاثية الخطأ المرفقي، الضرر، وعلاقة السببية؛ ويكفي الخطأ البسيط لعقد مسئولية الإدارة دون اشتراط الخطأ الجسيم.',
+                            'الخطأ المرفقي vs الشخصي: الخطأ المرفقي يقع أثناء الوظيفة لتحقيق الصالح العام (تتحمله الإدارة)، أما الشخصي فينطوي على هوى شخصي أو جسامة (ترجع الإدارة على الموظف بما دفعته).',
+                            'المسئولية غير الخطئية (بدون خطأ): ذات طابع احتياطي، تقوم على ركني الضرر الخاص الجسيم والسببية دون خطأ، وتستند لنظريتي تحمل تبعة المخاطر ومساواة المواطنين أمام الأعباء العامة.'
+                        ]
+                    },
+                    {
+                        heading: '3. الاختصاص القضائي وشروط قبول الدعوى',
+                        points: [
+                            'الأعمال الخارجة عن ولاية القضاء الإداري: الأعمال التشريعية والبرلمانية، الأعمال القضائية وأعمال النيابة والضبط القضائي، وأعمال السيادة (مادة 11 مجلس الدولة).',
+                            'تنازع الاختصاص: إيجابي (تمسك الجهتين) أو سلبي (تخلي الجهتين)، وتختص المحكمة الدستورية العليا بفض التنازع وتناقض الأحكام النهائية.',
+                            'الشروط الشكلية لقبول الدعوى: توافر الصفة والمصلحة الشخصية المباشرة المستمرة، أسبقية اللجوء للجان التوفيق (قانون 7 لسنة 2000)، وتوقيع الصحيفة من محام مقبول.'
+                        ]
+                    }
+                ]
+            },
+            penal_persons: {
+                title: 'القانون الجنائي – القسم الخاص: جرائم الاعتداء على الأشخاص',
+                authors: 'مقرر الفرقة الثالثة – كلية الحقوق 2026 / 2027 (المواد 230 – 310 عقوبات)',
+                badgeId: 'badge-6',
+                accent: 'text-amber-400',
+                borderAccent: 'border-amber-400/40',
+                modules: [
+                    {
+                        heading: '1. محل جريمة القتل (الإنسان الحي) وحالات خاصة',
+                        points: [
+                            'بداية الحياة ونهايتها: الراجح فقهاً أن الحياة تبدأ ببداية عملية الولادة (آلام المخاض وتقلص الرحم) لحماية الجنين أثناء الولادة، وتنتهي بالموت التام والدائم للقلب والتنفس.',
+                            'القتل بدافع الشفقة: مجرّم في القانون المصري كقتل عمد ولا يُعتد برضاء المجني عليه أو باعث الشفقة، لكن لا يُعد قاتلاً الطبيب الذي يخفف آلام الاحتضار بمسكن أو يمتنع عن إطالة الحياة صناعياً.',
+                            'الانتحار: لا يعاقب القانون المصري على الانتحار أو الشروع فيه أو مجرد التحريض/المساعدة التجهيزية، أما المساعدة التنفيذية (كسحب المقعد) فتُعد قتلاً عمداً.'
+                        ]
+                    },
+                    {
+                        heading: '2. الركن المادي للقتل والامتناع والاستحالة',
+                        points: [
+                            'عدم اشتراط وسيلة معينة: يستوي السلاح القاتل بطبيعته أو غير القاتل متى توافر قصد القتل؛ واستعمال السم يُعد ظرفاً مشدداً (مادة 233 عقوبات).',
+                            'القتل بالترك أو الامتناع: يقع القتل العمد أو الخطأ بالامتناع متى وُجد التزام قانوني أو تعاقدي أو ناتج عن فعل ضار سابق، مع القدرة على التنفيذ وتوافر السببية.',
+                            'الاستحالة في القتل: يميز القضاء بين الاستحالة المطلقة/القانونية (كإطلاق النار على ميت – لا عقاب) والاستحالة النسبية (كجرعة سم غير كافية – يُعاقب كشروع/جريمة خائبة).'
+                        ]
+                    },
+                    {
+                        heading: '3. معيار علاقة السببية في الفقه والقضاء المصري',
+                        points: [
+                            'النظريات الفقهية: نظرية السبب الأقوى (المباشر)، نظرية تعادل الأسباب (Von Buri)، ونظرية السببية الملائمة أو الكافية (المعتدلة).',
+                            'اتجاه محكمة النقض المصرية: تأخذ بمعيار السببية الملائمة/المتوقعة؛ فيُسأل الجاني عن النتائج المألوفة لفعله (كضعف بنية المجني عليه أو خطأ الطبيب اليسير).',
+                            'انقطاع علاقة السببية: تنقطع السببية إذا تدخل عامل شاذ غير مألوف وكافٍ بذاته لإحداث الوفاة (كخطأ الطبيب الجسيم، أو تعمد المصاب الامتناع عن العلاج لتجسيم المسئولية، أو نشوب حريق بالمستشفى).'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function selectSubject(key) {
+            playSound('click');
+            const subj = subjectsData[key];
+            addXP(15, `view_subj_${key}`, subj.badgeId);
+
+            // تحديث شكل التبويبات
+            document.querySelectorAll('.subject-tab').forEach(tab => {
+                tab.classList.remove('border-2', 'border-royal-gold', 'shadow-gold');
+                tab.classList.add('border', 'border-royal-border');
+            });
+            const activeTab = document.getElementById(`tab-${key}`);
+            activeTab.classList.remove('border', 'border-royal-border');
+            activeTab.classList.add('border-2', 'border-royal-gold', 'shadow-gold');
+
+            // بناء المحتوى
+            const panel = document.getElementById('subject-content-panel');
+            panel.classList.remove('animate-pop');
+            void panel.offsetWidth;
+            panel.classList.add('animate-pop');
+
+            panel.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-royal-border">
+                    <div>
+                        <h3 class="font-heading font-black text-xl sm:text-2xl ${subj.accent}">${subj.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">${subj.authors}</p>
+                    </div>
+                    <span class="self-start sm:self-center px-3 py-1 rounded-full bg-royal-black border ${subj.borderAccent} text-xs font-bold text-slate-200">
+                        +15 XP مكتسبة
+                    </span>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    ${subj.modules.map(mod => `
+                        <div class="bg-royal-black/60 border border-royal-border rounded-2xl p-5 hover:border-royal-gold/40 transition">
+                            <h4 class="font-heading font-bold text-base text-white mb-3 pb-2 border-b border-royal-border/80">${mod.heading}</h4>
+                            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                                ${mod.points.map(pt => `
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-diamond text-[8px] mt-2 ${subj.accent}"></i>
+                                        <span>${pt}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           4. بيانات البطاقات ثلاثية الأبعاد (3D Flip Cards)
+           ========================================================================= */
+        const flipCardsData = [
+            {
+                id: 'fc-1',
+                subject: 'finance',
+                subjectLabel: 'المالية العامة',
+                badgeColor: 'text-royal-gold bg-royal-gold/10 border-royal-gold/30',
+                frontTitle: 'الفرق بين الرسم والثمن العام',
+                frontText: 'متى يُعد المقابل الذي تحصله الدولة "رسماً" ومتى يُعد "ثمناً عاماً"؟',
+                example: 'رسوم استخراج جواز السفر أو الشهر العقاري تُدفع جبراً مقابل خدمة مرفق عام إداري (رسم)، أما ثمن تذكرة القطار أو الكهرباء من شركة عامة فيُدفع اختياراً مقابل سلعة/خدمة اقتصادية (ثمن عام).',
+                trap: 'فخ الامتحان: الرسم يجمع بين النفع الخاص والنفع العام، ويُفرض بقانون أو بناءً على قانون، بينما الثمن العام يحدده السوق أو السلطة التنفيذية ولا يتضمن عنصر الإجبار القانوني.'
+            },
+            {
+                id: 'fc-2',
+                subject: 'finance',
+                subjectLabel: 'المالية العامة',
+                badgeColor: 'text-royal-gold bg-royal-gold/10 border-royal-gold/30',
+                frontTitle: 'الزيادة الظاهرية vs الحقيقية في قانون فاجنر',
+                frontText: 'هل كل ارتفاع رقمي في أرقام الموازنة العامة يعني زيادة حقيقية في أعباء الدولة؟',
+                example: 'إذا ارتفعت نفقات الدولة من 100 مليار إلى 200 مليار بسبب التضخم وانخفاض القوة الشرائية للنقود بنسبة 50%، فهذه زيادة ظاهرية لا تعكس توسعاً حقيقياً في الخدمات.',
+                trap: 'فخ الامتحان: التحول من "الموازنة الصافية" إلى "الموازنة الإجمالية" (إدراج نفقات الجباية دون خصمها) يؤدي إلى زيادة ظاهرية وليست حقيقية.'
+            },
+            {
+                id: 'fc-3',
+                subject: 'penal',
+                subjectLabel: 'جرائم المصلحة العامة',
+                badgeColor: 'text-royal-purpleSoft bg-royal-purple/15 border-royal-purple/40',
+                frontTitle: 'الزعم بالاختصاص في جريمة الرشوة',
+                frontText: 'موظف عام طلب رشوة للقيام بعمل يخرج تماماً عن اختصاصه الوظيفي، فهل يُسأل عن رشوة؟',
+                example: 'موظف في إدارة الشؤون الإدارية يزعم لمواطن أنه مختص بإصدار رخصة بناء ويأخذ منه مبلغاً مالياً مقابل ذلك.',
+                trap: 'فخ الامتحان: طبقاً للمادة 103 مكرراً، يُعد مرتشياً من زعم أن له اختصاصاً أو اعتقد خطأً بذلك! ولا يُشترط أن يكون مختصاً فعلاً.'
+            },
+            {
+                id: 'fc-4',
+                subject: 'penal',
+                subjectLabel: 'جرائم المصلحة العامة',
+                badgeColor: 'text-royal-purpleSoft bg-royal-purple/15 border-royal-purple/40',
+                frontTitle: 'نطاق الإعفاء في المادة 107 مكرراً عقوبات',
+                frontText: 'هل يستفيد الموظف المرتشي من الإعفاء إذا بادر بالإبلاغ عن جريمة الرشوة؟',
+                example: 'وسيط بين مقاول ومهندس حيّ ذهب للنيابة العامة واعترف بتفاصيل الرشوة قبل صدور حكم نهائي.',
+                trap: 'فخ الامتحان: الإعفاء مقرر للراشي والوسيط فقط! أما الموظف المرتشي فلا يستفيد إطلاقاً من الإعفاء حتى لو اعترف أو أبلغ.'
+            },
+            {
+                id: 'fc-5',
+                subject: 'nationality',
+                subjectLabel: 'الجنسية المصرية',
+                badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-400/30',
+                frontTitle: 'تاريخ نشأة الجنسية المصرية قانوناً',
+                frontText: 'متى نشأت الجنسية المصرية كجنسية مستقلة عن التبعية العثمانية؟',
+                example: 'قبل 5 نوفمبر 1914 كان المصريون يُعدون رعايا عثمانيين (محليين)، وبإعلان الحماية البريطانية وانفصال مصر عن الدولة العثمانية في 5 نوفمبر 1914 وُلدت الجنسية المصرية قانوناً.',
+                trap: 'فخ الامتحان: لا تخلط بين تاريخ نشأة الجنسية المصرية قانوناً (5 نوفمبر 1914) وبين أول مرسوم منظم للجنسية المصرية (مرسوم 26 مايو 1926).'
+            },
+            {
+                id: 'fc-6',
+                subject: 'nationality',
+                subjectLabel: 'الجنسية المصرية',
+                badgeColor: 'text-sky-400 bg-sky-500/10 border-sky-400/30',
+                frontTitle: 'أثر التراخي في ثبوت النسب على الجنسية الأصلية',
+                frontText: 'إذا ثبت نسب الطفل لأبيه المصري بحكم قضائي بعد ميلاده بـ 5 سنوات، متى تثبت له الجنسية؟',
+                example: 'طفل وُلد لأب مصري أنكر نسبه، ثم صدر حكم بثبوت النسب وهو في سن الخامسة.',
+                trap: 'فخ الامتحان: الجنسية الأصلية بحق الدم تثبت بأثر رجعي من لحظة الميلاد متى ثبت النسب شرعاً، لأن الحكم كاشف للنسب وليس منشئاً له.'
+            },
+            {
+                id: 'fc-7',
+                subject: 'admin_comp',
+                subjectLabel: 'قضاء التعويض الإداري',
+                badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-400/30',
+                frontTitle: 'أثر رفض دعوى الإلغاء شكلاً vs موضوعاً على التعويض',
+                frontText: 'إذا رُفضت دعوى إلغاء القرار الإداري لفوات الميعاد (شكلاً)، هل يجوز رفع دعوى تعويض مستقلة؟',
+                example: 'موظف طعن بإلغاء قرار فصله بعد مرور 70 يوماً فحُكم بعدم قبول الدعوى شكلاً، ثم رفع دعوى تعويض مستقلة عن ذات القرار.',
+                trap: 'فخ الامتحان: عدم قبول دعوى الإلغاء شكلاً (لفوات ميعاد 60 يوماً) لا يمنع قاضي التعويض من فحص مشروعية القرار والحكم بالتعويض خلال 15 سنة؛ أما رفض دعوى الإلغاء "موضوعاً" فيحجب التعويض لحجية الأمر المقضي.'
+            },
+            {
+                id: 'fc-8',
+                subject: 'admin_comp',
+                subjectLabel: 'قضاء التعويض الإداري',
+                badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-400/30',
+                frontTitle: 'الجمع بين طلبي الإلغاء والتعويض في عريضة واحدة',
+                frontText: 'هل يجوز رفع طلب الإلغاء كطلب تبعي لطلب التعويض الأصلي أمام مجلس الدولة؟',
+                example: 'مواطن أقام دعوى تعويض أصلية بعد مضي 6 أشهر من صدور القرار، وأضاف فيها طلباً تبعياً بإلغاء القرار.',
+                trap: 'فخ الامتحان: طلب الإلغاء يكون أصلياً دائماً (مقيد بميعاد 60 يوماً)، وطلب التعويض هو الذي يكون إما تبعياً له في نفس العريضة أو أصلياً مستقلاً!'
+            },
+            {
+                id: 'fc-9',
+                subject: 'penal_persons',
+                subjectLabel: 'جرائم الاعتداء على الأشخاص',
+                badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-400/30',
+                frontTitle: 'التحريض على الانتحار vs المساعدة التنفيذية',
+                frontText: 'شخص أعطى صديقه اليائس حبلاً لينتحر، وآخر سحب المقعد من تحت قدميه بناءً على رجائه؛ ما حكم كل منهما؟',
+                example: 'في الحالة الأولى قدم مساعدة مجهزة/مسهلة لانتحار غير معاقب عليه؛ وفي الثانية باشر الفعل التنفيذي لإزهاق الروح.',
+                trap: 'فخ الامتحان: القانون المصري لا يعاقب على مجرد التحريض أو المساعدة التجهيزية على الانتحار (ما دام المنتحر مميزاً)، لكن من يسحب المقعد أو يطلق النار بناءً على طلب المنتحر يُعاقب كفاعل أصلي في جريمة قتل عمد!'
+            },
+            {
+                id: 'fc-10',
+                subject: 'penal_persons',
+                subjectLabel: 'جرائم الاعتداء على الأشخاص',
+                badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-400/30',
+                frontTitle: 'إطلاق النار على شخص تُوفي قبل اللحظة بلحظات',
+                frontText: 'أطلق (أ) النار على المجني عليه فأرداه قتيلاً في الحال، ثم جاء (ب) بعد دقيقة وأطلق عليه النار قاصداً قتله!',
+                example: 'تقرير الطب الشرعي أثبت أن الوفاة وقعت يقيناً من طلقة (أ) قبل إطلاق (ب) لرصاصته.',
+                trap: 'فخ الامتحان: وفقاً للفقه المصري، لا يُسأل (ب) عن قتل ولا حتى شروع في قتل لانعدام ركن "الإنسان الحي" وقت فعله (استحالة قانونية/مطلقة في المحل)، بخلاف القضاء الفرنسي الذي عاقبه على الشروع.'
+            }
+        ];
+
+        function renderFlipCards(filter = 'all') {
+            const grid = document.getElementById('flip-cards-grid');
+            const filtered = filter === 'all' ? flipCardsData : flipCardsData.filter(c => c.subject === filter);
+
+            grid.innerHTML = filtered.map(card => `
+                <div onclick="flipCard(this, '${card.id}')" class="flip-card h-80 perspective-1000 cursor-pointer group">
+                    <div class="flip-card-inner">
+                        <!-- الوجه الأمامي -->
+                        <div class="flip-card-front bg-royal-card border border-royal-border group-hover:border-royal-gold/60 p-6 flex flex-col justify-between shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${card.badgeColor}">${card.subjectLabel}</span>
+                                <span class="text-xs text-slate-400 flex items-center gap-1 group-hover:text-royal-gold transition">
+                                    <i class="fa-solid fa-rotate"></i> اقلب البطاقة
+                                </span>
+                            </div>
+
+                            <div class="my-auto py-4">
+                                <h3 class="font-heading font-extrabold text-xl text-white mb-3 leading-snug">${card.frontTitle}</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${card.frontText}</p>
+                            </div>
+
+                            <div class="pt-3 border-t border-royal-border/80 flex items-center justify-between text-xs text-slate-400">
+                                <span>اضغط لكشف الإجابة والتنبيه</span>
+                                <span class="text-royal-gold font-bold">+15 XP</span>
+                            </div>
+                        </div>
+
+                        <!-- الوجه الخلفي -->
+                        <div class="flip-card-back bg-gradient-to-br from-royal-dark to-royal-black border-2 border-royal-gold p-6 flex flex-col justify-between shadow-gold">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold text-royal-gold flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lightbulb"></i> التطبيق العملي
+                                    </span>
+                                    <i class="fa-solid fa-rotate-left text-slate-400 text-xs"></i>
+                                </div>
+                                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed mb-3">${card.example}</p>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30">
+                                <p class="text-rose-300 text-xs leading-relaxed font-medium">
+                                    <i class="fa-solid fa-triangle-exclamation ml-1"></i> ${card.trap}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipCard(el, cardId) {
+            playSound('flip');
+            el.classList.toggle('flipped');
+            addXP(15, `flip_${cardId}`);
+        }
+
+        function filterCards(filter, btnEl) {
+            playSound('click');
+            document.querySelectorAll('.card-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-royal-gold', 'text-royal-black');
+                btn.classList.add('bg-royal-card', 'text-slate-300', 'border', 'border-royal-border');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-royal-card', 'text-slate-300', 'border', 'border-royal-border');
+                btnEl.classList.add('bg-royal-gold', 'text-royal-black');
+            }
+            renderFlipCards(filter);
+        }
+
+        /* =========================================================================
+           5. لعبة "ماذا لو؟" القانونية (5 سيناريوهات تفاعلية)
+           ========================================================================= */
+        const whatIfCases = [
+            {
+                subject: 'قانون العقوبات – جريمة الرشوة',
+                scenarioTitle: 'واقعة: موظف بوزارة الصحة طلب مبلغ 20 ألف جنيه من صاحب صيدلية مقابل ترخيصها.',
+                toggles: [
+                    { id: 'isPublicOfficial', label: 'هل الفاعل موظف عام أو في حكمه (م 111)؟', defaultVal: true },
+                    { id: 'hasActualCompetence', label: 'هل يملك الاختصاص الفعلي بالترخيص؟', defaultVal: false },
+                    { id: 'claimedCompetence', label: 'هل زعم للمجني عليه أنه مختص؟', defaultVal: true }
+                ],
+                evaluate: (vals) => {
+                    if (!vals.isPublicOfficial) {
+                        return {
+                            ruling: 'ليست رشوة موظف عام (قد تشكل رشوة في القطاع الخاص م 106 أو نصباً)',
+                            basis: 'تنتفي صفة الموظف العام المنصوص عليها في المادتين 103 و111 عقوبات، وهي شرط مفترض لقيام جريمة الرشوة العامة.',
+                            color: 'border-amber-500/50 bg-amber-500/10 text-amber-300'
+                        };
+                    }
+                    if (vals.hasActualCompetence) {
+                        return {
+                            ruling: 'جريمة رشوة تامة الأركان (المادة 103 عقوبات)',
+                            basis: 'توافرت صفة الموظف العام والاختصاص الفعلي بالعمل، وتتحقق الجريمة بمجرد الطلب ولو رفض صاحب الصيدلية.',
+                            color: 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
+                        };
+                    }
+                    if (vals.claimedCompetence) {
+                        return {
+                            ruling: 'رشوة حكمية بالزعم بالاختصاص (المادة 103 مكرراً عقوبات)',
+                            basis: 'ألحق المشرع الموظف الذي يزعم الاختصاص أو يعتقد خطأً به بالمختص فعلاً، حمايةً لنزاهة الوظيفة العامة وثقة الجمهور فيها.',
+                            color: 'border-royal-gold/60 bg-royal-gold/10 text-royal-goldLight'
+                        };
+                    }
+                    return {
+                        ruling: 'لا تقوم جريمة الرشوة (قد تقوم جريمة نصب م 336 عقوبات)',
+                        basis: 'لانعدام الاختصاص الفعلي وعدم توافر الزعم بالاختصاص أو الاعتقاد الخاطئ به لدى الموظف.',
+                        color: 'border-rose-500/50 bg-rose-500/10 text-rose-300'
+                    };
+                }
+            },
+            {
+                subject: 'الجنسية المصرية ومركز الأجانب',
+                scenarioTitle: 'واقعة: طفل وُلد في باريس لأم مصرية وأب فرنسي الجنسية.',
+                toggles: [
+                    { id: 'after2004', label: 'هل الميلاد أو التقدم بالطلب في ظل قانون 154 لسنة 2004؟', defaultVal: true },
+                    { id: 'motherEgyptianAtBirth', label: 'هل كانت الأم متمتعة بالجنسية المصرية وقت الميلاد؟', defaultVal: true },
+                    { id: 'bornInEgypt', label: 'هل وُلد الطفل داخل الإقليم المصري؟', defaultVal: false }
+                ],
+                evaluate: (vals) => {
+                    if (!vals.motherEgyptianAtBirth) {
+                        return {
+                            ruling: 'لا تثبت له الجنسية المصرية الأصلية بحق الدم من الأم',
+                            basis: 'يُشترط لإعمال المادة الثانية من قانون الجنسية أن تكون الأم متمتعة بالجنسية المصرية وقت ميلاد الابن.',
+                            color: 'border-rose-500/50 bg-rose-500/10 text-rose-300'
+                        };
+                    }
+                    if (vals.after2004) {
+                        return {
+                            ruling: 'مواطن مصري بالجنسية الأصلية بقوة القانون (المادة 2 والمادة 6 دستور)',
+                            basis: `سواء وُلد في ${vals.bornInEgypt ? 'مصر' : 'باريس'}، يثبت له حق الدم من جهة الأم دون أي قيد مكاني، وتعدد الجنسية مع الجنسية الفرنسية لا يمنع ثبوت الجنسية المصرية.`,
+                            color: 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
+                        };
+                    }
+                    return {
+                        ruling: 'قبل 2004: لم يكن يكتسب الجنسية المصرية الأصلية تلقائياً',
+                        basis: 'في ظل النص القديم قبل القانون 154 لسنة 2004، كان حق الدم من جهة الأم استثنائياً ومقصوراً على حالة كون الأب مجهولاً أو لا جنسية له.',
+                        color: 'border-amber-500/50 bg-amber-500/10 text-amber-300'
+                    };
+                }
+            },
+            {
+                subject: 'أصول علم المالية العامة والتشريع المالي',
+                scenarioTitle: 'واقعة: تحوّل السياسة الاقتصادية للدولة وموقفها من النفقات والضرائب.',
+                toggles: [
+                    { id: 'interventionistState', label: 'هل تتبنى الدولة فلسفة الدولة المتدخلة/المنتجة (بدلاً من الحارسة)؟', defaultVal: true },
+                    { id: 'socialGoals', label: 'هل تستخدم الضرائب لتحقيق أهداف اجتماعية واقتصادية (غير مالية)؟', defaultVal: true }
+                ],
+                evaluate: (vals) => {
+                    if (vals.interventionistState && vals.socialGoals) {
+                        return {
+                            ruling: 'مالية عامة وظيفية حديثة وتزايد حقيقي في النفقات العامة',
+                            basis: 'تخرج المالية العامة عن الحياد لتصبح أداة لتوجيه الاقتصاد وإعادة توزيع الدخل القومي ومعالجة التضخم والبطالة عبر المضاعف والمعجل.',
+                            color: 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
+                        };
+                    }
+                    if (!vals.interventionistState && !vals.socialGoals) {
+                        return {
+                            ruling: 'مالية عامة تقليدية محايدة (فلسفة الدولة الحارسة)',
+                            basis: 'ينحصر دور الدولة في الدفاع والأمن والعدالة، ويقتصر غرض الضريبة على الغرض المالي البحت لتغطية النفقات العامة في أضيق الحدود.',
+                            color: 'border-sky-500/50 bg-sky-500/10 text-sky-300'
+                        };
+                    }
+                    return {
+                        ruling: 'مرحلة انتقالية في السياسة المالية للدولة',
+                        basis: 'استخدام الضرائب أو النفقات لتحقيق أغراض اقتصادية/اجتماعية يخرج بالنظام المالي عن الحياد التقليدي نحو المالية الحديثة.',
+                        color: 'border-royal-gold/60 bg-royal-gold/10 text-royal-goldLight'
+                    };
+                }
+            },
+            {
+                subject: 'القضاء الإداري – دعوى التعويض (د. حسين مقداد)',
+                scenarioTitle: 'واقعة: إقامة مشروع عام أو تنفيذ عمل إداري ألحق ضرراً خاصاً وجسيماً بأحد المواطنين.',
+                toggles: [
+                    { id: 'adminFault', label: 'هل وقع خطأ مرفقي أو عدم مشروعية من جانب الإدارة؟', defaultVal: false },
+                    { id: 'specialGraveDamage', label: 'هل الضرر خاص (يصيب فرداً/فئة محددة) وجسيم وغير عادي؟', defaultVal: true },
+                    { id: 'legislativeBasis', label: 'هل يوجد نص تشريعي خاص يقرر التعويض بدون خطأ؟', defaultVal: true }
+                ],
+                evaluate: (vals) => {
+                    if (vals.adminFault) {
+                        return {
+                            ruling: 'انعقاد المسئولية الإدارية الخطئية (الأصل العام في قضاء التعويض)',
+                            basis: 'متى ثبت الخطأ المرفقي (ولو كان بسيطاً) وألحق ضرراً بالمضرور، تلتزم الإدارة بالتعويض الجابر للضرر دون حاجة لاشتراط جسامة الضرر أو نص خاص.',
+                            color: 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
+                        };
+                    }
+                    if (vals.specialGraveDamage && vals.legislativeBasis) {
+                        return {
+                            ruling: 'انعقاد المسئولية الإدارية غير الخطئية (مسئولية الإدارة بدون خطأ)',
+                            basis: 'تلتزم الإدارة بالتعويض رغم مشروعية عملها استناداً إلى نظرية تحمل تبعة المخاطر أو مساواة المواطنين أمام الأعباء العامة لتوافر الضرر الخاص الجسيم والنص التشريعي.',
+                            color: 'border-royal-gold/60 bg-royal-gold/10 text-royal-goldLight'
+                        };
+                    }
+                    if (!vals.specialGraveDamage) {
+                        return {
+                            ruling: 'لا تعويض لانتفاء شرط الضرر الخاص الجسيم',
+                            basis: 'في المسئولية بدون خطأ، الأعباء العامة العادية التي تمس جميع المواطنين بالتساوي لا توجب التعويض.',
+                            color: 'border-rose-500/50 bg-rose-500/10 text-rose-300'
+                        };
+                    }
+                    return {
+                        ruling: 'وفقاً لقضاء الإدارية العليا التقليدي: يُشترط نص تشريعي خاص للتعويض بدون خطأ',
+                        basis: 'استقرت المحكمة الإدارية العليا على أن المسئولية بدون خطأ استثناء احتياطي يدور وجوداً وعدماً مع النص التشريعي الخاص (مع وجود اتجاه حديث للتوسع لاعتبارات العدالة).',
+                        color: 'border-amber-500/50 bg-amber-500/10 text-amber-300'
+                    };
+                }
+            },
+            {
+                subject: 'القانون الجنائي – جرائم الاعتداء على الأشخاص',
+                scenarioTitle: 'واقعة: اعتدى (أ) على (ب) بجرح غير قاتل فنُقل للمستشفى، ثم وقعت تطورات أدت لوفاة (ب).',
+                toggles: [
+                    { id: 'intentToKill', label: 'هل توافر لدى الجاني (أ) قصد القتل (إزهاق الروح) وقت الاعتداء؟', defaultVal: true },
+                    { id: 'grossMedicalError', label: 'هل تدخل عامل شاذ غير مألوف كافٍ بذاته للوفاة (كخطأ طبيب جسيم أو حريق)؟', defaultVal: false }
+                ],
+                evaluate: (vals) => {
+                    if (!vals.grossMedicalError && vals.intentToKill) {
+                        return {
+                            ruling: 'قتل عمد تام (توافر علاقة السببية الملائمة)',
+                            basis: 'وفقاً لقضاء محكمة النقض المصرية، يسأل الجاني عن جميع النتائج المألوفة لفعله (كضعف بنية المجني عليه أو التراخي العادي في العلاج أو خطأ الطبيب اليسير).',
+                            color: 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
+                        };
+                    }
+                    if (vals.grossMedicalError && vals.intentToKill) {
+                        return {
+                            ruling: 'انقطاع علاقة السببية واقتصار المسئولية على "الشروع في القتل العمد"',
+                            basis: 'تدخل عامل شاذ غير مألوف وكافٍ بذاته لإحداث الوفاة (مثل خطأ الجراح الجسيم أو تعمد المصاب الامتناع عن العلاج لتجسيم المسئولية) يقطع السببية، فيُعاقب الجاني العمدي عن الشروع فقط.',
+                            color: 'border-royal-gold/60 bg-royal-gold/10 text-royal-goldLight'
+                        };
+                    }
+                    if (vals.grossMedicalError && !vals.intentToKill) {
+                        return {
+                            ruling: 'انقطاع السببية واقتصار المسئولية على "الضرب أو الجرح العمدي" فقط',
+                            basis: 'لانتفاء قصد القتل وانقطاع السببية بالعامل الشاذ المستقل، لا يسأل الجاني عن ضرب أفضى إلى موت وإنما عن قدر الإصابة التي أحدثها.',
+                            color: 'border-amber-500/50 bg-amber-500/10 text-amber-300'
+                        };
+                    }
+                    return {
+                        ruling: 'جريمة "ضرب أفضى إلى موت" (المادة 236 عقوبات)',
+                        basis: 'توافرت علاقة السببية بين الضرب العمدي والوفاة كنتيجة مألوفة، دون أن يتوافر لدى الجاني قصد إزهاق الروح.',
+                        color: 'border-sky-500/50 bg-sky-500/10 text-sky-300'
+                    };
+                }
+            }
+        ];
+
+        let currentWhatIfIndex = 0;
+        let currentToggleValues = {};
+
+        function selectWhatIfCase(idx) {
+            playSound('click');
+            currentWhatIfIndex = idx;
+            const c = whatIfCases[idx];
+            currentToggleValues = {};
+            c.toggles.forEach(t => currentToggleValues[t.id] = t.defaultVal);
+
+            document.querySelectorAll('.wi-tab').forEach((tab, i) => {
+                if (i === idx) {
+                    tab.className = 'wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-gold text-royal-black shadow-gold transition';
+                } else {
+                    tab.className = 'wi-tab px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-royal-black text-slate-300 border border-royal-border hover:border-royal-gold transition';
+                }
+            });
+
+            renderWhatIfWorkspace();
+        }
+
+        function toggleWhatIfParam(paramId) {
+            playSound('flip');
+            currentToggleValues[paramId] = !currentToggleValues[paramId];
+            addXP(20, `wi_${currentWhatIfIndex}_${paramId}`);
+            renderWhatIfWorkspace();
+        }
+
+        function renderWhatIfWorkspace() {
+            const c = whatIfCases[currentWhatIfIndex];
+            const result = c.evaluate(currentToggleValues);
+            const workspace = document.getElementById('what-if-workspace');
+
+            workspace.innerHTML = `
+                <!-- عمود المعطيات القابلة للتبديل -->
+                <div class="lg:col-span-6 bg-royal-black/80 border border-royal-border rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-royal-purpleSoft">${c.subject}</span>
+                        <h3 class="font-heading font-bold text-lg text-white mt-1 mb-5">${c.scenarioTitle}</h3>
+
+                        <div class="space-y-3">
+                            ${c.toggles.map(t => {
+                                const isOn = currentToggleValues[t.id];
+                                return `
+                                    <div onclick="toggleWhatIfParam('${t.id}')" class="cursor-pointer p-4 rounded-xl border ${isOn ? 'bg-royal-card border-royal-gold/60' : 'bg-royal-dark/50 border-royal-border'} flex items-center justify-between gap-4 transition hover:border-royal-gold">
+                                        <span class="text-sm font-semibold text-slate-200">${t.label}</span>
+                                        <div class="w-14 h-7 rounded-full p-1 transition-colors shrink-0 ${isOn ? 'bg-royal-gold' : 'bg-slate-700'}">
+                                            <div class="w-5 h-5 rounded-full bg-royal-black shadow transform transition-transform ${isOn ? '-translate-x-7' : 'translate-x-0'}"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4"><i class="fa-solid fa-hand-pointer ml-1 text-royal-gold"></i> اضغط على أي معطى لتغيير حالته فوراً (+20 XP)</p>
+                </div>
+
+                <!-- عمود النتيجة القانونية الفورية -->
+                <div class="lg:col-span-6 rounded-2xl border-2 p-6 flex flex-col justify-center animate-pop ${result.color}">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-3 opacity-90">
+                        <i class="fa-solid fa-gavel"></i> النتيجة والتكييف المترتب على المعطيات الحالية
+                    </div>
+                    <h4 class="font-heading font-black text-xl sm:text-2xl text-white mb-4 leading-snug">
+                        ${result.ruling}
+                    </h4>
+                    <div class="p-4 rounded-xl bg-royal-black/60 border border-white/10 text-slate-200 text-sm leading-relaxed">
+                        <strong class="text-white block mb-1">السند والتعليل العلمي:</strong>
+                        ${result.basis}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           6. محاكي القضايا والسيناريوهات (5 قضايا شاملة للمواد الخمس)
+           ========================================================================= */
+        const interactiveCases = [
+            {
+                subject: 'قانون العقوبات – جرائم المصلحة العامة',
+                badgeId: 'badge-2',
+                title: 'قضية الوساطة والإبلاغ قبل اكتشاف الرشوة',
+                facts: 'اتفق مقاول مع صديقه (الوسيط) على تقديم مبلغ 50 ألف جنيه لمهندس بالحي لكي يمتنع عن تحرير محضر مخالفة بناء. قبل المهندس المبلغ وأخذه، ولكن قبل أن تكتشف الأجهزة الرقابية الواقعة، توجّه الوسيط من تلقاء نفسه إلى النيابة العامة وأبلغ عن الجريمة واعترف بتفاصيلها.',
+                options: [
+                    { text: 'يُعاقب الجميع (المهندس والمقاول والوسيط) بالسجن المؤبد لوحدة الجريمة.', correct: false },
+                    { text: 'يُعفى الوسيط من العقاب طبقاً للمادة 107 مكرراً، بينما يُعاقب المهندس المرتشي والمقاول الراشي.', correct: true },
+                    { text: 'يُعفى المهندس المرتشي والوسيط معاً لأن الجريمة أُبلغ عنها قبل الضبط.', correct: false }
+                ],
+                analysis: 'الإجابة الصحيحة هي الثانية: تنص المادة 107 مكرراً من قانون العقوبات على إعفاء الراشي أو الوسيط من العقوبة إذا أخبر السلطات بالجريمة أو اعترف بها. وهذا الإعفاء شخصي يقتصر على من بادر بالإخبار أو الاعتراف من الراشي أو الوسيط، ولا يمتد إلى المرتشي أو بقية الشركاء.'
+            },
+            {
+                subject: 'أصول علم المالية العامة والتشريع المالي',
+                badgeId: 'badge-1',
+                title: 'قضية التكييف المالي لمقابل الانتفاع بمرفق عام',
+                facts: 'فرضت إحدى الجهات الإدارية مبلغاً نقدياً يُدفع جبراً من المواطنين عند طلب استخراج شهادة قيد رسمية، وذلك بموجب قانون صادر من السلطة التشريعية، بحيث يحقق المواطن نفعاً خاصاً بالحصول على الشهادة مقترناً بنفع عام يتمثل في تنظيم السجلات.',
+                options: [
+                    { text: 'يُعد هذا المقابل "رسماً" لتوافر عناصره القانونية والمالية.', correct: true },
+                    { text: 'يُعد هذا المقابل "ضريبة" لأنه يُدفع جبراً وبموجب قانون.', correct: false },
+                    { text: 'يُعد "ثمناً عاماً" لأنه يُدفع مقابل الحصول على مستند.', correct: false }
+                ],
+                analysis: 'الإجابة الصحيحة هي الأولى: يُعد رسماً؛ لأن الرسم مبلغ نقدي يُدفع جبراً مقابل خدمة خاصة تؤديها الدولة ويقترن فيها النفع الخاص بالنفع العام، بخلاف الضريبة التي تُدفع دون مقابل خاص مباشر، وبخلاف الثمن العام الذي يفتقد عنصر الإجبار القانوني.'
+            },
+            {
+                subject: 'الجنسية المصرية ومركز الأجانب',
+                badgeId: 'badge-3',
+                title: 'قضية ثبوت الجنسية الأصلية وتزاحم حق الدم',
+                facts: 'تزوج مصري من سيدة تحمل الجنسية الإيطالية، وأنجبا طفلاً في مدينة روما عام 2025، وقررت الأم المصرية التقدم لإثبات الجنسية المصرية لابنها.',
+                options: [
+                    { text: 'لا يكتسب الطفل الجنسية المصرية إلا بعد بلوغه سن الرشد وتقديم طلب تجنس.', correct: false },
+                    { text: 'تثبت للطفل الجنسية المصرية الأصلية بقوة القانون منذ لحظة ميلاده بناءً على حق الدم من جهة الأب.', correct: true },
+                    { text: 'يُشترط لإثبات جنسيته المصرية تنازله أولاً عن الجنسية الإيطالية.', correct: false }
+                ],
+                analysis: 'الإجابة الصحيحة هي الثانية: وفقاً للمادة الثانية من القانون رقم 26 لسنة 1975، من وُلد لأب مصري يُعد مصرياً بالجنسية الأصلية بقوة القانون منذ لحظة الميلاد أينما وُلد، ولا يتوقف ذلك على إرادة أو طلب تجنس أو تنازل عن جنسية الأم.'
+            },
+            {
+                subject: 'القضاء الإداري – دعوى التعويض (د. حسين مقداد)',
+                badgeId: 'badge-5',
+                title: 'قضية سحب الإدارة للقرار غير المشروع وأثره على التعويض',
+                facts: 'أصدرت جهة الإدارة قراراً إدارياً غير مشروع بإغلاق منشأة تجارية لأحد المواطنين، وبعد مرور 4 أشهر وترتب خسائر مالية جسيمة لصاحب المنشأة، بادرت الإدارة إلى "سحب القرار" من تلقاء نفسها تفادياً للمسئولية، فدفع محامي الإدارة بعدم قبول دعوى التعويض لزوال القرار.',
+                options: [
+                    { text: 'يسقط حق المواطن في التعويض لأن سحب القرار الإداري يمحو آثاره بأثر رجعي وينفي خطأ الإدارة.', correct: false },
+                    { text: 'سحب الإدارة للقرار غير المشروع لا ينفي ركن الخطأ ولا يحجب دعوى التعويض عن الأضرار التي خلفها القرار قبل سحبه.', correct: true },
+                    { text: 'لا يجوز طلب التعويض إلا إذا صدر حكم قضائي بالإلغاء أولاً.', correct: false }
+                ],
+                analysis: 'الإجابة الصحيحة هي الثانية: استقرت المحكمة الإدارية العليا على أن قيام الجهة الإدارية بسحب القرار غير المشروع لا ينفي ركن الخطأ في جانبها ولا يرفع كامل الضرر المادي والأدبي الذي لحق المضرور خلال فترة نفاذ القرار، فالسحب شأنه شأن الإلغاء القضائي لا يغني عن جبر الضرر.'
+            },
+            {
+                subject: 'القانون الجنائي – جرائم الاعتداء على الأشخاص',
+                badgeId: 'badge-6',
+                title: 'قضية ممرضة المستشفى والقتل بالامتناع',
+                facts: 'تعاقدت ممرضة متخصصة على رعاية مريض مقعد بالمستشفى وإعطائه حقنة الأنسولين الحيوية في مواعيدها المحددة، ولكنها امتنعت عمداً عن إعطائه الدواء بنية إزهاق روحه لخلاف سابق بينهما، مما أدى إلى وفاته في الحال.',
+                options: [
+                    { text: 'لا تُسأل عن قتل عمد لأن القتل جريمة إيجابية لا تقع بالترك أو الامتناع السلبي.', correct: false },
+                    { text: 'تُسأل عن جريمة "قتل عمد" بطريق الامتناع لإخلالها بالتزام قانوني/تعاقدي بإنقاذ حياة المريض مع توافر قصد القتل والسببية.', correct: true },
+                    { text: 'تُسأل عن جنحة قتل خطأ فقط لأن سلوكها كان سلبياً.', correct: false }
+                ],
+                analysis: 'الإجابة الصحيحة هي الثانية: يقع القتل العمد بطريق الترك أو الامتناع متى كان على الممتنع التزام قانوني أو تعاقدي بالقيام بعمل إيجابي لحماية حياة المجني عليه، وكان قادراً على التنفيذ، واتجهت إرادته (القصد الجنائي) إلى إحداث الوفاة وتوافرت علاقة السببية.'
+            }
+        ];
+
+        let currentCaseIdx = 0;
+
+        function renderCase() {
+            const c = interactiveCases[currentCaseIdx];
+            document.getElementById('case-number-badge').textContent = `قضية ${currentCaseIdx + 1} من ${interactiveCases.length}`;
+            document.getElementById('case-subject-tag').textContent = c.subject;
+            document.getElementById('case-title').textContent = c.title;
+            document.getElementById('case-facts').textContent = c.facts;
+
+            const feedback = document.getElementById('case-feedback');
+            feedback.classList.add('hidden');
+
+            const optionsDiv = document.getElementById('case-options');
+            optionsDiv.innerHTML = c.options.map((opt, i) => `
+                <button onclick="evaluateCaseOption(${i})" class="case-opt-btn w-full text-right p-4 rounded-2xl bg-royal-dark hover:bg-royal-border/50 border border-royal-border hover:border-royal-gold/60 text-slate-200 text-sm sm:text-base font-medium transition flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-royal-black border border-royal-border flex items-center justify-center font-heading font-bold text-royal-gold shrink-0">${['أ', 'ب', 'ج'][i]}</span>
+                    <span>${opt.text}</span>
+                </button>
+            `).join('');
+        }
+
+        function evaluateCaseOption(optIdx) {
+            const c = interactiveCases[currentCaseIdx];
+            const chosen = c.options[optIdx];
+            const buttons = document.querySelectorAll('.case-opt-btn');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (c.options[i].correct) {
+                    btn.classList.remove('border-royal-border', 'bg-royal-dark');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-white');
+                } else if (i === optIdx && !chosen.correct) {
+                    btn.classList.remove('border-royal-border', 'bg-royal-dark');
+                    btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-200');
+                }
+            });
+
+            const feedback = document.getElementById('case-feedback');
+            feedback.classList.remove('hidden', 'border-emerald-500/50', 'bg-emerald-500/10', 'border-rose-500/50', 'bg-rose-500/10');
+
+            if (chosen.correct) {
+                playSound('success');
+                addXP(30, `case_${currentCaseIdx}`, c.badgeId);
+                feedback.classList.add('border-emerald-500/50', 'bg-emerald-500/10');
+                feedback.innerHTML = `
+                    <div class="font-heading font-bold text-emerald-400 text-base mb-1"><i class="fa-solid fa-circle-check ml-1"></i> أحسنت! تكييف قانوني سليم (+30 XP)</div>
+                    <p class="text-slate-200 text-sm leading-relaxed">${c.analysis}</p>
+                `;
+            } else {
+                playSound('error');
+                feedback.classList.add('border-rose-500/50', 'bg-rose-500/10');
+                feedback.innerHTML = `
+                    <div class="font-heading font-bold text-rose-400 text-base mb-1"><i class="fa-solid fa-circle-xmark ml-1"></i> تكييف غير دقيق — راجع القاعدة:</div>
+                    <p class="text-slate-200 text-sm leading-relaxed">${c.analysis}</p>
+                `;
+            }
+        }
+
+        function nextCase() {
+            playSound('click');
+            currentCaseIdx = (currentCaseIdx + 1) % interactiveCases.length;
+            renderCase();
+        }
+
+        function prevCase() {
+            playSound('click');
+            currentCaseIdx = (currentCaseIdx - 1 + interactiveCases.length) % interactiveCases.length;
+            renderCase();
+        }
+
+        /* =========================================================================
+           7. تحدي الاختبار السريع الموقوت (15 سؤالاً من الكتب الخمسة)
+           ========================================================================= */
+        const quizQuestions = [
+            {
+                subject: 'المالية العامة',
+                q: 'أيٌّ من الآتي يُعد من أسباب الزيادة الظاهرية في النفقات العامة وفقاً لقانون فاجنر؟',
+                options: [
+                    'توسع الدولة في مشروعات الرعاية الاجتماعية والتعليم',
+                    'انخفاض القوة الشرائية للنقود وتغيير طريقة إعداد الموازنة من الصافية إلى الإجمالية',
+                    'زيادة عدد الموظفين الإداريين وتضخم الجهاز الحكومي'
+                ],
+                correct: 1,
+                explanation: 'انخفاض قيمة النقود وتغيير أسلوب القيد المحاسبي في الموازنة يرفعان الأرقام اسمياً دون زيادة حقيقية في نصيب الفرد من الخدمات العامة.'
+            },
+            {
+                subject: 'المالية العامة',
+                q: 'عرّف عالم المالية "جاستون جيز" علم المالية العامة بأنه العلم الذي يدرس:',
+                options: [
+                    'كيف تحصل الحكومة على إيراداتها وكيف تنفقها',
+                    'كيفية تحقيق التوازن الاقتصادي والعمالة الكاملة فقط',
+                    'القواعد القانونية المنظمة للضرائب الجمركية'
+                ],
+                correct: 0,
+                explanation: 'جاستون جيز من رواد الفكر المالي التقليدي الذين قصروا علم المالية العامة على دراسة وسائل حصول الدولة على الإيرادات وكيفية إنفاقها.'
+            },
+            {
+                subject: 'المالية العامة',
+                q: 'القاعدة الضريبية التي تقضي بأن تكون الضريبة محددة بوضوح في سعرها وميعاد تحصيلها دون تحكم هي قاعدة:',
+                options: ['الملاءمة', 'اليقين', 'الاقتصاد في نفقات الجباية'],
+                correct: 1,
+                explanation: 'قاعدة اليقين عند آدم سميث تقتضي وضوح الضريبة للممول والإدارة الضريبية منعاً للتعسف.'
+            },
+            {
+                subject: 'جرائم المصلحة العامة',
+                q: 'يأخذ المشرع المصري في جريمة الرشوة بنظام:',
+                options: [
+                    'ثنائية الرشوة (اعتبار الرشوة السلبية جريمة مستقلة عن الإيجابية)',
+                    'وحدة الرشوة (اعتبار المرتشي فاعلاً أصلياً والراشي والوسيط شركاء)',
+                    'عدم معاقبة الوسيط إذا لم يتقاضَ أجراً'
+                ],
+                correct: 1,
+                explanation: 'أخذ المشرع المصري بنظام وحدة الرشوة، فالموظف المرتشي هو الفاعل الأصلي، والراشي والوسيط شريكان له في جريمة واحدة.'
+            },
+            {
+                subject: 'جرائم المصلحة العامة',
+                q: 'إذا طلب موظف عام رشوة ورفض صاحب المصلحة طلبه فوراً، فإن الموظف:',
+                options: [
+                    'يُعاقب عن جريمة رشوة تامة',
+                    'يُعاقب عن شروع في رشوة فقط',
+                    'لا عقاب عليه لعدم تحقق النتيجة'
+                ],
+                correct: 0,
+                explanation: 'الطلب صورة مستقلة للركن المادي في الرشوة، وتتم الجريمة بمجرد صدور الطلب من الموظف ولو قُوبل بالرفض.'
+            },
+            {
+                subject: 'جرائم المصلحة العامة',
+                q: 'لا يبدأ سريان تقادم الدعوى الجنائية في جرائم اختلاس المال العام (مادة 112) إلا من تاريخ:',
+                options: [
+                    'وقوع فعل الاختلاس',
+                    'اكتشاف الجريمة من الجهاز المركزي للمحاسبات',
+                    'انتهاء الخدمة أو زوال الصفة الوظيفية ما لم يبدأ التحقيق قبل ذلك'
+                ],
+                correct: 2,
+                explanation: 'نصت المادة 15/3 من قانون الإجراءات الجنائية على عدم بدء تقادم الدعوى الجنائية في جرائم العدوان على المال العام إلا من تاريخ انتهاء الخدمة أو زوال الصفة.'
+            },
+            {
+                subject: 'الجنسية المصرية',
+                q: 'ارتبطت النشأة القانونية للجنسية المصرية بانفصال مصر عن الدولة العثمانية في:',
+                options: ['26 مايو 1926', '5 نوفمبر 1914', '22 فبراير 1958'],
+                correct: 1,
+                explanation: 'في 5 نوفمبر 1914 أُعلنت الحماية البريطانية وانفصلت مصر نهائياً عن الدولة العثمانية، فنشأت الجنسية المصرية قانوناً.'
+            },
+            {
+                subject: 'الجنسية المصرية',
+                q: 'تثبت الجنسية المصرية الأصلية للمولود لأم مصرية وأب أجنبي بموجب:',
+                options: [
+                    'القانون رقم 154 لسنة 2004 المعدل للمادة الثانية من قانون الجنسية والمادة 6 من الدستور',
+                    'قرار تجنس يصدر من رئيس الجمهورية بعد 10 سنوات إقامة',
+                    'حق الإقليم بشرط الميلاد في مصر فقط'
+                ],
+                correct: 0,
+                explanation: 'ساوى القانون 154 لسنة 2004 والمادة 6 من الدستور بين حق الدم من جهة الأم وحق الدم من جهة الأب في إثبات الجنسية المصرية الأصلية.'
+            },
+            {
+                subject: 'الجنسية المصرية',
+                q: 'تتميز الجنسية الأصلية عن الجنسية الطارئة (المكتسبة) بأن الجنسية الأصلية:',
+                options: [
+                    'تثبت بأثر فوري من تاريخ تقديم الطلب',
+                    'تثبت منذ لحظة الميلاد بقوة القانون دون توقف على إرادة الفرد',
+                    'لا تثبت إلا لمن وُلد داخل الإقليم المصري'
+                ],
+                correct: 1,
+                explanation: 'الجنسية الأصلية تُفرض بقوة القانون منذ لحظة الميلاد (أو بأثر رجعي للميلاد عند ثبوت النسب)، بخلاف الجنسية الطارئة التي تُكتسب لاحقاً دون أثر رجعي.'
+            },
+            {
+                subject: 'قضاء التعويض الإداري',
+                q: 'تتقادم دعوى التعويض عن القرارات الإدارية غير المشروعة بمضي ........، بينما تتقادم دعوى التعويض عن الأعمال المادية للإدارة بمضي ........:',
+                options: [
+                    '60 يوماً / 3 سنوات',
+                    '15 سنة / 3 سنوات',
+                    '3 سنوات / 15 سنة'
+                ],
+                correct: 1,
+                explanation: 'وفقاً لما قررته دائرة توحيد المبادئ بمجلس الدولة، تتقادم دعوى التعويض عن القرارات الإدارية غير المشروعة بـ 15 سنة، وعن الأعمال المادية بـ 3 سنوات.'
+            },
+            {
+                subject: 'قضاء التعويض الإداري',
+                q: 'يُعرف قضاء التعويض في الفقه الإداري بـ "القضاء الجابر" ويجد أساسه في القاعدة الأصولية:',
+                options: [
+                    'توازن المسئولية مع السلطة',
+                    'عدم جواز الاعتذار بالجهل بالقانون',
+                    'حجية الأمر المقضي المطلقة للكافة'
+                ],
+                correct: 0,
+                explanation: 'يقوم قضاء التعويض على مبدأ المشروعية وقاعدة "توازن المسئولية مع السلطة"؛ فحيث توجد السلطة توجد المسئولية.'
+            },
+            {
+                subject: 'قضاء التعويض الإداري',
+                q: 'الجهة القضائية المختصة بالفصل في تنازع الاختصاص (الإيجابي أو السلبي) وتناقض الأحكام النهائية بين القضاء الإداري والقضاء العادي هي:',
+                options: [
+                    'الجمعية العمومية لقسمي الفتوى والتشريع',
+                    'المحكمة الدستورية العليا',
+                    'محكمة النقض المصرية'
+                ],
+                correct: 1,
+                explanation: 'تنص المادة 25 من قانون المحكمة الدستورية العليا رقم 48 لسنة 1979 على اختصاصها دون غيرها بالفصل في تنازع الاختصاص وتنفيذ الأحكام النهائية المتناقضة.'
+            },
+            {
+                subject: 'جرائم الاعتداء على الأشخاص',
+                q: 'الراجح في الفقه الجنائي أن حياة الإنسان المشمولة بالحماية الجنائية للقتل تبدأ من لحظة:',
+                options: [
+                    'تمام انفصال الطفل عن جسم أمه وقطع الحبل السري',
+                    'بداية عملية الولادة (إحساس الحامل بآلام المخاض وتقلص عضلات الرحم)',
+                    'مرور 24 ساعة على الولادة حياً'
+                ],
+                correct: 1,
+                explanation: 'يرى الراجح في الفقه أن الحياة تبدأ ببداية عملية الولادة لحماية الجنين أثناء عملية الوضع من أخطاء التوليد والأفعال العمدية.'
+            },
+            {
+                subject: 'جرائم الاعتداء على الأشخاص',
+                q: 'تُعد وسيلة القتل في القانون المصري من عناصر الركن المادي، ولا يُشترط فيها نوع معين إلا أن القانون اعتبر القتل بـ ........ ظرفاً مشدداً للعقوبة (مادة 233):',
+                options: [
+                    'السلاح الناري',
+                    'الجواهر السامة (السم)',
+                    'الوسائل النفسية'
+                ],
+                correct: 1,
+                explanation: 'لا يشترط القانون وسيلة معينة للقتل، ويستوي السلاح القاتل بطبيعته أو غير القاتل متى توافر القصد، لكنه شدد العقوبة في المادة 233 إذا كان القتل بالسم.'
+            },
+            {
+                subject: 'جرائم الاعتداء على الأشخاص',
+                q: 'تأخذ محكمة النقض المصرية في تحديد علاقة السببية في جرائم القتل بمعيار:',
+                options: [
+                    'السبب المباشر الوحيد فقط',
+                    'النتائج المألوفة التي يجب على الجاني توقعها (السببية الملائمة)',
+                    'عدم مسئولية الجاني إذا كان المجني عليه مريضاً من قبل'
+                ],
+                correct: 1,
+                explanation: 'تشترط محكمة النقض أن يكون فعل الجاني أحد العوامل المساهمة في الوفاة وأن تكون الوفاة نتيجة مألوفة ومتوقعة وفق المجرى العادي للأمور.'
+            }
+        ];
+
+        let quizIdx = 0;
+        let quizScore = 0;
+        let quizTimerInterval = null;
+        let timeLeft = 25;
+
+        function startQuiz() {
+            playSound('click');
+            quizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            document.getElementById('quiz-timer-box').classList.remove('hidden');
+            document.getElementById('quiz-timer-box').classList.add('flex');
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            clearInterval(quizTimerInterval);
+            timeLeft = 25;
+            updateTimerDisplay();
+
+            const qObj = quizQuestions[quizIdx];
+            document.getElementById('quiz-q-counter').textContent = `السؤال ${quizIdx + 1} من ${quizQuestions.length}`;
+            document.getElementById('quiz-subject-badge').textContent = qObj.subject;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-question-text').textContent = qObj.q;
+
+            document.getElementById('quiz-explanation').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsList = document.getElementById('quiz-options-list');
+            optionsList.innerHTML = qObj.options.map((opt, i) => `
+                <button onclick="answerQuiz(${i})" class="quiz-opt-btn w-full text-right p-4 rounded-2xl bg-royal-black/80 hover:bg-royal-card border border-royal-border hover:border-royal-gold text-slate-200 text-sm sm:text-base font-medium transition flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-royal-card border border-royal-border flex items-center justify-center font-heading font-bold text-royal-gold shrink-0">${i + 1}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+
+            quizTimerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimerInterval);
+                    answerQuiz(-1);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerEl = document.getElementById('quiz-timer');
+            timerEl.textContent = timeLeft;
+            if (timeLeft <= 7) timerEl.classList.add('text-rose-400');
+            else timerEl.classList.remove('text-rose-400');
+        }
+
+        function answerQuiz(selectedIdx) {
+            clearInterval(quizTimerInterval);
+            const qObj = quizQuestions[quizIdx];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === qObj.correct) {
+                    btn.classList.remove('border-royal-border', 'bg-royal-black/80');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-white');
+                } else if (i === selectedIdx && selectedIdx !== qObj.correct) {
+                    btn.classList.remove('border-royal-border', 'bg-royal-black/80');
+                    btn.classList.add('border-rose-500', 'bg-rose-500/20', 'text-rose-200');
+                }
+            });
+
+            const expDiv = document.getElementById('quiz-explanation');
+            expDiv.classList.remove('hidden');
+
+            if (selectedIdx === qObj.correct) {
+                quizScore++;
+                playSound('success');
+                expDiv.innerHTML = `<span class="text-emerald-400 font-bold block mb-1"><i class="fa-solid fa-check-circle ml-1"></i> إجابة صحيحة!</span>${qObj.explanation}`;
+            } else if (selectedIdx === -1) {
+                playSound('error');
+                expDiv.innerHTML = `<span class="text-amber-400 font-bold block mb-1"><i class="fa-solid fa-clock ml-1"></i> انتهى الوقت!</span>${qObj.explanation}`;
+            } else {
+                playSound('error');
+                expDiv.innerHTML = `<span class="text-rose-400 font-bold block mb-1"><i class="fa-solid fa-xmark-circle ml-1"></i> إجابة غير صحيحة</span>${qObj.explanation}`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = quizIdx === quizQuestions.length - 1
+                ? 'عرض النتيجة النهائية <i class="fa-solid fa-flag-checkered mr-1"></i>'
+                : 'السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>';
+        }
+
+        function nextQuizQuestion() {
+            playSound('click');
+            quizIdx++;
+            if (quizIdx < quizQuestions.length) {
+                loadQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            document.getElementById('quiz-timer-box').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            const earned = quizScore * 15;
+            addXP(earned, null);
+
+            document.getElementById('quiz-final-score').textContent = `${quizScore} / ${quizQuestions.length}`;
+            document.getElementById('quiz-earned-xp').textContent = `+${earned} XP`;
+
+            const titleEl = document.getElementById('quiz-result-title');
+            const summaryEl = document.getElementById('quiz-result-summary');
+
+            if (quizScore >= 12) {
+                playSound('success');
+                titleEl.textContent = 'أداء استثنائي بتقدير امتياز!';
+                summaryEl.textContent = 'إلمام رائع بالمواد الخمس وقدرة ممتازة على استحضار الأسانيد القانونية والمالية بدقة.';
+            } else if (quizScore >= 8) {
+                playSound('success');
+                titleEl.textContent = 'مستوى جيد جداً!';
+                summaryEl.textContent = 'لديك أساس قوي في المنهج، راجع البطاقات التفاعلية لتثبيت النقاط الدقيقة.';
+            } else {
+                titleEl.textContent = 'بداية طيبة — استمر في التدريب!';
+                summaryEl.textContent = 'استكشف خريطة المواد ولعبة "ماذا لو؟" ثم أعد التحدي لتحقيق درجة أعلى.';
+            }
+        }
+
+        /* =========================================================================
+           8. تهيئة التطبيق عند تحميل الصفحة
+           ========================================================================= */
+        window.onload = function () {
+            selectSubject('finance');
+            renderFlipCards('all');
+            selectWhatIfCase(0);
+            renderCase();
+        };
+    </script>
+</body>
+</html>
